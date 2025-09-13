@@ -2,9 +2,6 @@
 
 > A flexible and configurable PyTorch framework for training and evaluating deep learning models for crack segmentation.
 
-[![NPM Version][npm-image]][npm-url]
-[![Downloads Stats][npm-downloads]][npm-url]
-
 This repository provides a clean, reproducible pipeline for binary semantic segmentation of architectural cracks using [PyTorch](https://github.com/qubvel-org/segmentation_models.pytorch). It includes a ResUNet model, a configurable YAML setup, dataset & loss factories, a training loop with validation and checkpointing, and a test script that restores the best checkpoint and writes resulting images/metrics.
 ![](header.png)
 
