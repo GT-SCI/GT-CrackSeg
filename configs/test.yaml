@@ -8,7 +8,7 @@ dataset:
     {}
 
 models:
-  ResUnet:
+  resunet:
     name: "ResUnet"
     args:
       encoder_name: "resnet50"
@@ -16,7 +16,7 @@ models:
       in_channels: 3
       classes: 1
 
-  DeepLabV3:
+  deeplabv3:
     name: "DeepLabV3"
     args:
       encoder_name: "resnet50"
@@ -24,7 +24,7 @@ models:
       in_channels: 3
       classes: 1
 
-  SegFormer:
+  segformer:
     name: "SegFormer"
     args:
       encoder_name: "mit_b2"

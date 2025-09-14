@@ -9,7 +9,7 @@ import time
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("-c", "--config", type=str, default="configs/test.yaml")
-    parser.add_argument("--model", type=str, default="ResUnet")
+    parser.add_argument("--model", type=str, default="resunet")
     args = parser.parse_args()
 
     with open(args.config, "r") as f:
@@ -17,9 +17,15 @@ def main():
 
     set_seed(cfg["seed"])
 
-    # Validate model key
+    # Normalize and validate model key
+    args.model = args.model.lower()
+    cfg["models"] = cfg["models"]
     if args.model not in cfg["models"]:
-        parser.error(f"{args.model} is not currently supported. \nSupported models: {list(cfg.get("models"))}")
+        supported_models = ", ".join(cfg["models"])
+        parser.error(
+            f"'{args.model}' is not a currently supported model\n"
+            f"supported models: {supported_models}"
+        )
 
     # Select model config
     cfg["model"] = cfg["models"][args.model]
