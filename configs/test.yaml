@@ -24,8 +24,8 @@ models:
       in_channels: 3
       classes: 1
 
-  Segformer:
-    name: "Segformer"
+  SegFormer:
+    name: "SegFormer"
     args:
       encoder_name: "mit_b2"
       encoder_weights: "imagenet"
