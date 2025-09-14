@@ -7,13 +7,14 @@ dataset:
   args:
     {}
 
-model:
-  name: "ResUnet"
-  args:
-    encoder_name: "resnet50"
-    encoder_weights: "imagenet"
-    in_channels: 3
-    classes: 1
+models:
+  ResUnet:
+    name: "ResUnet"
+    args:
+      encoder_name: "resnet50"
+      encoder_weights: "imagenet"
+      in_channels: 3
+      classes: 1
 
 loss:
   name: "DiceLoss"
