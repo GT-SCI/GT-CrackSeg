@@ -16,6 +16,14 @@ models:
       in_channels: 3
       classes: 1
 
+  DeepLabV3:
+    name: "DeepLabV3"
+    args:
+      encoder_name: "resnet50"
+      encoder_weights: "imagenet"
+      in_channels: 3
+      classes: 1
+
 loss:
   name: "DiceLoss"
   args:
