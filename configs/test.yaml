@@ -24,6 +24,14 @@ models:
       in_channels: 3
       classes: 1
 
+  Segformer:
+    name: "Segformer"
+    args:
+      encoder_name: "mit_b2"
+      encoder_weights: "imagenet"
+      in_channels: 3
+      classes: 1
+
 loss:
   name: "DiceLoss"
   args:
