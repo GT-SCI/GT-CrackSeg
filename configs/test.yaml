@@ -7,13 +7,30 @@ dataset:
   args:
     {}
 
-model:
-  name: "ResUnet"
-  args:
-    encoder_name: "resnet50"
-    encoder_weights: "imagenet"
-    in_channels: 3
-    classes: 1
+models:
+  resunet:
+    name: "ResUnet"
+    args:
+      encoder_name: "resnet50"
+      encoder_weights: "imagenet"
+      in_channels: 3
+      classes: 1
+
+  deeplabv3:
+    name: "DeepLabV3"
+    args:
+      encoder_name: "resnet50"
+      encoder_weights: "imagenet"
+      in_channels: 3
+      classes: 1
+
+  segformer:
+    name: "SegFormer"
+    args:
+      encoder_name: "mit_b2"
+      encoder_weights: "imagenet"
+      in_channels: 3
+      classes: 1
 
 loss:
   name: "DiceLoss"
