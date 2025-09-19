@@ -7,18 +7,10 @@ This repository provides a clean, reproducible pipeline for binary semantic segm
 
 ## Installation
 
-*Requirements:*
-
-PypI:
 
 ```sh
-$ pip install
-```
-
-Latest Github version:
-
-```sh
-$ pip install
+conda env create -f environment.yml
+conda activate crackseg
 ```
 
 ## Usage example
