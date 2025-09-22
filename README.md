@@ -12,7 +12,22 @@ This repository provides a clean, reproducible pipeline for binary semantic segm
 conda env create -f environment.yml
 conda activate crackseg
 ```
+## Dataset Requirement
 
+Your dataset must follow this layout and pairing convention
+```sh
+{root}/{name}/
+  Train/
+    img/     # input images
+    anno/    # binary masks
+  Val/
+    img/
+    anno/
+  Test/
+    img/
+    anno/
+```
+Example: ```/path/data/Crack500/Train|Val|Test/{img,anno}```
 ## Usage example
 
 **Examples**
