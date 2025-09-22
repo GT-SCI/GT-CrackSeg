@@ -1,11 +1,20 @@
 seed: 42
 device: "cuda"
 
-dataset:
-  name: "DeepCrack"
-  root: "data"
-  args:
-    {}
+datasets:
+  deepcrack:
+    cls_name: "CrackDataset"
+    name: "DeepCrack"
+    root: "data"
+    args:
+      {}
+
+  cracktree:
+    cls_name: "CrackDataset"
+    name: "CrackTree"
+    root: "data"
+    args:
+      { }
 
 models:
   resunet:
