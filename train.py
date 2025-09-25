@@ -23,8 +23,13 @@ def train_model(logger, cfg, train_dataloader, val_dataloader, model, criterion,
             data, target = data.to(device), target.to(device)
             optimizer.zero_grad()
             pred = model(data)
-            loss = criterion(pred, target)
+
+            if hasattr(model, "calculate_loss"):
+                loss = model.calculate_loss(pred, target)
+            else:
+                loss = criterion(pred, target)
             loss.backward()
+
             optimizer.step()
 
             running_loss = running_loss+loss.item()
@@ -62,8 +67,13 @@ def validation(model, dataloader, device="cuda", save_img=False, root_dir=None):
         images, masks = images.to(device), masks.to(device)
 
         logits = model(images)  # (N, C, H, W)
+
+        # Handle multiscale outputs, use fused prediction tensor for validation
+        if isinstance(logits, (list, tuple)):
+            logits = logits[-1]
+
         # preds = torch.argmax(logits, dim=1) 
-        preds = (logits>0.5)*1.0
+        preds = (logits > 0.5).float()
 
         if save_img:
             img_np = np.array(images.squeeze(0).permute(1, 2, 0).numpy(force=True))
