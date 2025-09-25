@@ -27,4 +27,4 @@ class CrossEntropyRCFLoss(nn.Module):
             total_loss += loss.sum() * weight
 
         # Normalize loss
-        return total_loss / mask.sum() * sum(weights)
+        return total_loss / (mask.sum() * sum(weights))
