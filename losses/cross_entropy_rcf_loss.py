@@ -21,10 +21,10 @@ class CrossEntropyRCFLoss(nn.Module):
         # Compute BCE for each prediction tensor (sides 1-5 and fused)
         for pred, weight in zip(prediction, weights):
             pred = torch.sigmoid(pred)
-            cost = F.binary_cross_entropy(
+            loss = F.binary_cross_entropy(
                 pred.float(), label, weight=mask, reduction="none"
             )
-            total_loss += cost.sum() * weight
+            total_loss += loss.sum() * weight
 
         # Normalize loss
-        return total_loss / (num_positive + num_negative)
+        return total_loss / mask.sum() * sum(weights)
