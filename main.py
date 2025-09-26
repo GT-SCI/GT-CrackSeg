@@ -11,6 +11,8 @@ def main():
     parser.add_argument("-c", "--config", type=str, default="configs/test.yaml")
     parser.add_argument("--model", type=str, default="resunet")
     parser.add_argument("--dataset", type=str, default="deepcrack")
+    parser.add_argument("--loss", type=str, default="bce")
+
     args = parser.parse_args()
 
     with open(args.config, "r") as f:
