@@ -48,9 +48,12 @@ models:
       in_channels: 3
       classes: 1
 loss:
-  name: "DiceLoss"
-  args:
-    {}
+  dice:
+    name: "DiceLoss"
+    args: {}
+  bce:
+    name: "SoftBCEWithLogitsLoss"
+    args: {}
 
 # optimizer:
 #   name: "Adam"
