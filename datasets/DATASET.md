@@ -62,7 +62,7 @@ PY
 ```
 **Notes**
 - Replace the `<dataset_name>` with the name of your dataset
-- If anything is `MISSING`, fix the paths or adjust the code in §4.
+- If anything is `MISSING`, fix the paths or adjust the code in Section 4.
 
 ---
 
