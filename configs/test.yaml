@@ -14,7 +14,7 @@ datasets:
     name: "CrackTree"
     root: "data"
     args:
-      { }
+      {}
 
 models:
   resunet:
@@ -40,6 +40,14 @@ models:
       encoder_weights: "imagenet"
       in_channels: 3
       classes: 1
+
+
+  crackformerii:
+    name: "CrackFormerII"
+    args:
+      {}
+
+
       
    dpt:
     name: "DPT"
@@ -49,6 +57,7 @@ models:
       in_channels: 3
       classes: 1
       dynamic_img_size: true
+
 loss:
   dice:
     name: "DiceLoss"
