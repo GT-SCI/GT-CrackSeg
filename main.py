@@ -11,6 +11,8 @@ def main():
     parser.add_argument("-c", "--config", type=str, default="configs/test.yaml")
     parser.add_argument("--model", type=str, default="resunet")
     parser.add_argument("--dataset", type=str, default="deepcrack")
+    parser.add_argument("--loss", type=str, default="dice")
+
     args = parser.parse_args()
 
     with open(args.config, "r") as f:
@@ -28,7 +30,9 @@ def main():
         )
     # Select model config
     cfg["model"] = cfg["models"][args.model]
-
+    #Select loss config
+    cfg["loss"] = cfg["losses"][args.loss]
+    
     # Normalize and validate dataset key
     args.dataset = args.dataset.lower()
     if args.dataset not in cfg["datasets"]:

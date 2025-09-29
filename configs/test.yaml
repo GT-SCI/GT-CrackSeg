@@ -41,15 +41,30 @@ models:
       in_channels: 3
       classes: 1
 
+
   crackformerii:
     name: "CrackFormerII"
     args:
       {}
 
+
+      
+   dpt:
+    name: "DPT"
+    args:
+      encoder_name: "tu-vit_base_patch16_224.augreg_in21k"
+      encoder_weights: "imagenet"
+      in_channels: 3
+      classes: 1
+      dynamic_img_size: true
+
 loss:
-  name: "DiceLoss"
-  args:
-    {}
+  dice:
+    name: "DiceLoss"
+    args: {}
+  bce:
+    name: "SoftBCEWithLogitsLoss"
+    args: {}
 
 # optimizer:
 #   name: "Adam"

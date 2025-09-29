@@ -1,6 +1,7 @@
 from .res_unet import *
 from .deeplabv3 import DeepLabV3
 from .segformer import SegFormer
+from .dpt import DPT
 from .crackformerii import CrackFormerII
 
-__all__ = ["ResUnet", "DeepLabV3", "SegFormer",  "CrackFormerII"]
+__all__ = ["ResUnet", "DeepLabV3", "SegFormer",  "CrackFormerII", "DPT"]

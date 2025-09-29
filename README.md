@@ -27,7 +27,8 @@ Your dataset must follow this layout and pairing convention
     img/
     anno/
 ```
-Example: ```/path/data/Crack500/Train|Val|Test/{img,anno}```
+**Notes**
+See in detail in at [DATASET.md](datasets/DATASET.md)
 ## Usage example
 
 **Examples**
