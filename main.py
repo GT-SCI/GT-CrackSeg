@@ -30,8 +30,18 @@ def main():
         )
     # Select model config
     cfg["model"] = cfg["models"][args.model]
+
+
+    # Normalize and validate loss key
+    args.loss = args.loss.lower()
+    if "loss" not in cfg or args.loss not in cfg["loss"]:
+        supported_losses = ", ".join(cfg.get("loss", {}).keys())
+        parser.error(
+            f"'{args.loss}' is not a currently supported loss\n"
+            f"supported losses: {supported_losses or '(none found in YAML)'}"
+        )
     #Select loss config
-    cfg["loss"] = cfg["losses"][args.loss]
+    cfg["loss"] = cfg["loss"][args.loss]
     
     # Normalize and validate dataset key
     args.dataset = args.dataset.lower()
