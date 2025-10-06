@@ -28,22 +28,27 @@ Your dataset must follow this layout and pairing convention
     anno/
 ```
 **Notes**
-See in detail in at [DATASET.md](datasets/DATASET.md)
+- See in detail in at [DATASET.md](datasets/DATASET.md)
 ## Usage example
+
+```sh
+# Typical format
+
+python main.py --dataset <dataset_name> --model <model_name> --loss <loss_name>
+
+```
 
 **Examples**
 ```sh
-# ResUNet
-python main.py --config configs/test.yaml --model resunet
+# ResUNet on Deepcrack with Diceloss
+python main.py --model resunet --dataset deepcrack --loss dice
 
-# DeepLabV3
-python main.py --config configs/test.yaml --model deeplabv3
-
-# SegFormer
-python main.py --config configs/test.yaml --model segformer
+# DeepLabV3 on Cracktree with Diceloss
+python main.py  --model deeplabv3 --dataset cracktree --loss dice
 ```
 
 Here is an example showing Original (Input), Ground Truth (Test), and Prediction (Fused): The fused map is the mean of the five side predictions, which is predicted at a certain threshold(0.38 in this case) to produce the final crack mask. Bottom row shows Sides 1–5 before fusion.
+
 <img width="761" height="393" alt="image" src="https://github.com/user-attachments/assets/a99c3943-a2d4-413b-8b25-7209f1487164" />
 
 
