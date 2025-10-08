@@ -20,7 +20,7 @@ class CrackDataset(Dataset):
             split = 'Test'
             
         self.img_folder = os.path.join(dataset_path, split, 'img')
-        self.img_names = [img_name for img_name in sorted(os.listdir(self.img_folder)) if 'jpg' in img_name or 'png' in img_name]
+        self.img_names = sorted(img_name for img_name in os.listdir(self.img_folder) if img_name.lower().endswith(('.jpg', '.jpeg', '.png')))
 
         self.anno_folder = os.path.join(dataset_path, split, 'anno')
         # self.anno_names = [anno_name for anno_name in os.listdir(self.anno_folder) if 'jpg' in anno_name or 'png' in anno_name]
@@ -28,7 +28,8 @@ class CrackDataset(Dataset):
         
         if ds_cfg["name"] == 'Crack500' or ds_cfg["name"] == 'DeepCrack':
             self.anno_names = [image_name.split('.')[0]+'.png' for image_name in self.img_names]
-        
+        elif ds_cfg["name"] == 'CrackTree':
+            self.anno_names = [image_name.split('.')[0] + '.bmp' for image_name in self.img_names]
 
         assert len(self.img_names) == len(self.anno_names)
 
@@ -63,7 +64,7 @@ class CrackDataset(Dataset):
         
         img_path = os.path.join(self.img_folder, self.img_names[idx])
         anno_path = os.path.join(self.anno_folder, self.anno_names[idx])
-        if self.ds_cfg["name"]:
+        if self.ds_cfg["name"] and self.ds_cfg["name"] != "CrackTree":
             img = Image.open(img_path).resize((448,448)).convert('RGB')
             anno = Image.open(anno_path).resize((448,448)).convert('L')
         else:
