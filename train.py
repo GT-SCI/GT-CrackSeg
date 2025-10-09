@@ -11,8 +11,17 @@ def train_model(logger, cfg, train_dataloader, val_dataloader, model, criterion,
     training_step = 0
     best_dice = 0.0
     model.to(device)
-    for i in range(cfg["train"]["epochs"]):
+
+    total_epochs = cfg["train"]["epochs"]
+    for i in range(total_epochs):
         print(f"Epoch {i}: ")
+
+        # TODO wire in update_lr conditionally for CrackFormerII and CrackTree dataset
+        lr = update_lr(max_lr=5e-5, epoch=i, total_epochs=total_epochs)
+        for group in optimizer.param_groups:
+            group["lr"] = lr
+        print(f"LR: {lr:.2e}")
+
         for batch in tqdm(train_dataloader):
             training_step += 1
             data, target, _ = batch
@@ -30,7 +39,7 @@ def train_model(logger, cfg, train_dataloader, val_dataloader, model, criterion,
             running_loss = running_loss + loss.item()
 
         epoch_loss = running_loss / training_step
-        scheduler.step()
+        # scheduler.step() # TODO wire in update_lr conditionally for CrackFormerII and CrackTree dataset
 
         logger.critical(f"Epoch {i}")
         logger.critical(f"Epoch loss: {epoch_loss}")
@@ -50,8 +59,8 @@ def validation(model, dataloader, device="cuda", save_img=False, root_dir=None):
     # TODO (@keyprocedure) create better thresholds
     thresholds = [0.10, 0.20, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 0.99]
     totals = {threshold: {"dice": 0.0, "precision": 0.0, "recall": 0.0, "iou": 0.0, "accuracy": 0.0, "samples": 0}
-            for threshold in thresholds
-            }
+              for threshold in thresholds
+              }
 
     model.eval()  # Set the model to evaluation mode
 
@@ -126,7 +135,7 @@ def validation(model, dataloader, device="cuda", save_img=False, root_dir=None):
         "Recall": avg(totals, best_threshold, "recall"),
         "IoU": avg(totals, best_threshold, "iou"),
         "Pixel Accuracy": avg(totals, best_threshold, "accuracy"),
-        "Best Threshold": best_threshold,
+        "Threshold": best_threshold,
     }
 
     model.train()
@@ -137,6 +146,7 @@ def validation(model, dataloader, device="cuda", save_img=False, root_dir=None):
     print()
 
     return metrics_summary
+
 
 def avg(totals, threshold, metric):
     """Compute the average score of a metric at a given threshold."""
