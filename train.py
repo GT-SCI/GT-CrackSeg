@@ -49,7 +49,8 @@ def train_model(logger, cfg, train_dataloader, val_dataloader, model, criterion,
 
 @torch.no_grad()
 def validation(model, dataloader, device="cuda", save_img=False, root_dir=None):
-    thresholds = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 0.92, 0.94, 0.96, 0.98, 0.99, 1.0]
+    # TODO (keyprocedure) optimize threshold range
+    thresholds = np.arange(0.1, 0.91, 0.05).tolist()
     totals = {threshold: {"dice": 0.0, "precision": 0.0, "recall": 0.0, "iou": 0.0, "accuracy": 0.0, "samples": 0}
               for threshold in thresholds
               }
