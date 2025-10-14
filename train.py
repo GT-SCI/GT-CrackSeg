@@ -12,15 +12,8 @@ def train_model(logger, cfg, train_dataloader, val_dataloader, model, criterion,
     best_dice = 0.0
     model.to(device)
 
-    total_epochs = cfg["train"]["epochs"]
-    for i in range(total_epochs):
+    for i in range(cfg["train"]["epochs"]):
         print(f"Epoch {i}: ")
-
-        # TODO wire in update_lr conditionally for CrackFormerII and CrackTree dataset
-        lr = update_lr(max_lr=5e-5, epoch=i, total_epochs=total_epochs)
-        for group in optimizer.param_groups:
-            group["lr"] = lr
-        print(f"LR: {lr:.2e}")
 
         for batch in tqdm(train_dataloader):
             training_step += 1
@@ -39,7 +32,7 @@ def train_model(logger, cfg, train_dataloader, val_dataloader, model, criterion,
             running_loss = running_loss + loss.item()
 
         epoch_loss = running_loss / training_step
-        # scheduler.step() # TODO wire in update_lr conditionally for CrackFormerII and CrackTree dataset
+        scheduler.step()
 
         logger.critical(f"Epoch {i}")
         logger.critical(f"Epoch loss: {epoch_loss}")
@@ -56,8 +49,7 @@ def train_model(logger, cfg, train_dataloader, val_dataloader, model, criterion,
 
 @torch.no_grad()
 def validation(model, dataloader, device="cuda", save_img=False, root_dir=None):
-    # TODO (@keyprocedure) create better thresholds
-    thresholds = [0.10, 0.20, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95, 0.99]
+    thresholds = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 0.92, 0.94, 0.96, 0.98, 0.99, 1.0]
     totals = {threshold: {"dice": 0.0, "precision": 0.0, "recall": 0.0, "iou": 0.0, "accuracy": 0.0, "samples": 0}
               for threshold in thresholds
               }
@@ -104,8 +96,8 @@ def validation(model, dataloader, device="cuda", save_img=False, root_dir=None):
             img_np = np.array((img_np * std + mean) * 255, dtype=np.uint8)
             gt_np = np.array(masks.squeeze().numpy(force=True) * 255, dtype=np.uint8)
 
-            # Find the threshold with the highest average Dice score (so far) to use for this image
-            best_threshold = max(thresholds, key=lambda threshold: avg(totals, threshold, "dice"))
+            # Find the threshold with the highest Dice score (so far) to use for this image
+            best_threshold = max(thresholds, key=lambda threshold: dataset_avg(totals, threshold, "dice"))
             best_preds = (probs > best_threshold).float()
             pred_np = best_preds.squeeze().numpy(force=True)
 
@@ -126,15 +118,15 @@ def validation(model, dataloader, device="cuda", save_img=False, root_dir=None):
             gt_pil.save(os.path.join(root_dir, 'img', f'{names[0]}_gt.jpg'))
             pred_pil.save(os.path.join(root_dir, 'img', f'{names[0]}_pred.jpg'))
 
-    # Find the threshold with the highest average Dice score
-    best_threshold = max(thresholds, key=lambda threshold: avg(totals, threshold, "dice"))
+    # Find the threshold with the highest Dice score
+    best_threshold = max(thresholds, key=lambda threshold: dataset_avg(totals, threshold, "dice"))
 
     metrics_summary = {
-        "Dice": avg(totals, best_threshold, "dice"),
-        "Precision": avg(totals, best_threshold, "precision"),
-        "Recall": avg(totals, best_threshold, "recall"),
-        "IoU": avg(totals, best_threshold, "iou"),
-        "Pixel Accuracy": avg(totals, best_threshold, "accuracy"),
+        "Dice": dataset_avg(totals, best_threshold, "dice"),
+        "Precision": dataset_avg(totals, best_threshold, "precision"),
+        "Recall": dataset_avg(totals, best_threshold, "recall"),
+        "IoU": dataset_avg(totals, best_threshold, "iou"),
+        # "Pixel Accuracy": avg(totals, best_threshold, "accuracy"),
         "Threshold": best_threshold,
     }
 
@@ -148,6 +140,6 @@ def validation(model, dataloader, device="cuda", save_img=False, root_dir=None):
     return metrics_summary
 
 
-def avg(totals, threshold, metric):
-    """Compute the average score of a metric at a given threshold."""
-    return totals[threshold][metric] / max(totals[threshold]["samples"], 1)
+def dataset_avg(totals, threshold, metric):
+    """Return the metric value for a given threshold, calculated across all batches in the dataset."""
+    return totals[threshold][metric] / totals[threshold]["samples"]

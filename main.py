@@ -48,10 +48,6 @@ def main():
     
     logger = init_logging_logger(cfg)
 
-    # TODO move CrackFormerII-CrackTree pretraining to config file
-    state_dict = torch.load("models/weights/crackformerii_crack260.pth", map_location=get_device(cfg["device"]))
-    model.load_state_dict(state_dict)
-
     train_model(logger, cfg, train_dataloader, val_dataloader, model, criterion, optimizer, scheduler, device=get_device(cfg["device"]))
     
     test_model(logger, cfg, test_dataloader, model, get_device(cfg["device"]))
