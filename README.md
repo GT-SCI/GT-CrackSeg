@@ -47,17 +47,18 @@ Your dataset must follow this layout and pairing convention
 ```sh
 # Typical format
 
-python main.py --dataset <dataset_name> --model <model_name> --loss <loss_name>
+python main.py -c <config_file> --dataset <dataset_name>  --loss <loss_name>
 
 ```
+Model is selected according to the config file and must be specified, dataset and loss are optional arguments defaulting to deepcrack and dice, respectively.
 
 **Examples**
 ```sh
 # ResUNet on Deepcrack with Diceloss
-python main.py --model resunet --dataset deepcrack --loss dice
+python main.py -c configs/resunet.yaml --dataset deepcrack --loss dice
 
 # DeepLabV3 on Cracktree with Diceloss
-python main.py  --model deeplabv3 --dataset cracktree --loss dice
+python main.py  -c configs/deeplabv3.yaml --dataset cracktree --loss dice
 ```
 
 Here is an example showing Original (Input), Ground Truth (Test), and Prediction (Fused): The fused map is the mean of the five side predictions, which is predicted at a certain threshold(0.38 in this case) to produce the final crack mask. Bottom row shows Sides 1–5 before fusion.
