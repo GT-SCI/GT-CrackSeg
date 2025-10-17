@@ -19,9 +19,11 @@ def main():
 
     set_seed(cfg["seed"])
 
-    # Normalize and validate model key
-    model_key = next(iter(cfg["models"]))
-    cfg["model"] = cfg["models"][model_key]
+    #Select model from config
+    
+    models_block = cfg.get("models", {})
+    model_key = next(iter(models_block))
+    cfg["model"] = models_block[model_key] 
 
     # Normalize and validate loss key
     args.loss = args.loss.lower()
