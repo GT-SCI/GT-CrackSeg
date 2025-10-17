@@ -8,8 +8,7 @@ import time
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("-c", "--config", type=str, default="configs/test.yaml")
-    parser.add_argument("--model", type=str, default="resunet")
+    parser.add_argument("-c", "--config", type=str, default=None)
     parser.add_argument("--dataset", type=str, default="deepcrack")
     parser.add_argument("--loss", type=str, default="dice")
 
@@ -20,17 +19,11 @@ def main():
 
     set_seed(cfg["seed"])
 
-    # Normalize and validate model key
-    args.model = args.model.lower()
-    if args.model not in cfg["models"]:
-        supported_models = ", ".join(cfg["models"])
-        parser.error(
-            f"'{args.model}' is not a currently supported model\n"
-            f"supported models: {supported_models}"
-        )
-    # Select model config
-    cfg["model"] = cfg["models"][args.model]
-
+    #Select model from config
+    
+    models_block = cfg.get("models", {})
+    model_key = next(iter(models_block))
+    cfg["model"] = models_block[model_key] 
 
     # Normalize and validate loss key
     args.loss = args.loss.lower()
