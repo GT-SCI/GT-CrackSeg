@@ -6,36 +6,39 @@ datasets:
     cls_name: "CrackDataset"
     name: "DeepCrack"
     root: "data"
-    args: {}
+    args:
+      {}
 
   cracktree:
     cls_name: "CrackDataset"
     name: "CrackTree"
     root: "data"
-    args: {}
-
-models:
-  dpt:
-    cls_name: "DPT"
-    args:
-      encoder_name: "resnet34"
-      encoder_weights: "imagenet"
-      in_channels: 3
-      classes: 1
-
-losses:
-  dice:
-    cls_name: "DiceLoss"
-    args: {}
-
-  softbce:
-    cls_name: "SoftBCEWithLogitsLoss"
     args:
       {}
 
-  cross_entropy_rcf:
-    cls_name: "CrossEntropyRCFLoss"
+models:
+  dpt:
+    name: "DPT"
+    args:
+      encoder_name: "tu-vit_base_patch16_224.augreg_in21k"
+      encoder_weights: "imagenet"
+      in_channels: 3
+      classes: 1
+      dynamic_img_size: true
+
+loss:
+  dice:
+    name: "DiceLoss"
     args: {}
+  bce:
+    name: "SoftBCEWithLogitsLoss"
+    args: {}
+
+# optimizer:
+#   name: "Adam"
+#   args:
+#     lr: 1.0e-3
+#     weight_decay: 0.0
 
 optimizer:
   name: "SGD"
@@ -51,4 +54,3 @@ train:
   epochs: 10
   batch_size: 8
   val_interval: 5
-
