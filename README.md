@@ -15,7 +15,7 @@ conda activate crackseg
 
 ## Supported Models & Configs
 
-These are the currently supported models. Each model has its own standalone YAML config with consistent formatting. Use `--dataset` and `--loss` to select dataset and loss parameters from the config.
+These are the currently supported models. Each model has its own standalone YAML config with consistent formatting.
 
 | Model | Config 
 |---|---|
