@@ -1,0 +1,53 @@
+seed: 42
+device: "cuda"
+
+datasets:
+  deepcrack:
+    cls_name: "CrackDataset"
+    name: "DeepCrack"
+    root: "data"
+    args: {}
+
+  cracktree:
+    cls_name: "CrackDataset"
+    name: "CrackTree"
+    root: "data"
+    args: {}
+
+models:
+  deeplabv3:
+    cls_name: "DeepLabV3"
+    args:
+      encoder_name: "resnet34"
+      encoder_weights: "imagenet"
+      in_channels: 3
+      classes: 1
+
+losses:
+  dice:
+    cls_name: "DiceLoss"
+    args: {}
+
+  softbce:
+    cls_name: "SoftBCEWithLogitsLoss"
+    args:
+      {}
+
+  cross_entropy_rcf:
+    cls_name: "CrossEntropyRCFLoss"
+    args: {}
+
+optimizer:
+  name: "SGD"
+  args:
+    lr: 1.0e-2
+    momentum: 0.9
+
+scheduler:
+  name: "LinearLR"
+  args: {}
+
+train:
+  epochs: 10
+  batch_size: 8
+  val_interval: 5
