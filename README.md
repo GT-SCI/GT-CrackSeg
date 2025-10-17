@@ -12,6 +12,19 @@ This repository provides a clean, reproducible pipeline for binary semantic segm
 conda env create -f environment.yml
 conda activate crackseg
 ```
+
+## Supported Models & Configs
+
+Each model has its own standalone YAML config with consistent formatting. Use `--dataset` and `--loss` to select dataset and loss parameters from the config.
+
+| Model | Config 
+|---|---|
+| ResUNet | [configs/resunet.yaml](configs/resunet.yaml) 
+| DeepLabV3 | [configs/deeplabv3.yaml](configs/deeplabv3.yaml) 
+| SegFormer | [configs/segformer.yaml](configs/segformer.yaml) 
+| DPT | [configs/dpt.yaml](configs/dpt.yaml)
+| CrackFormerII | [configs/crackformerii.yaml](configs/crackformerii.yaml)
+
 ## Dataset Requirement
 
 Your dataset must follow this layout and pairing convention
