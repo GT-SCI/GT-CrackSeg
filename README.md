@@ -50,7 +50,10 @@ Your dataset must follow this layout and pairing convention
 python main.py -c <config_file> --dataset <dataset_name>  --loss <loss_name>
 
 ```
-Model is selected according to the config file and must be specified, dataset and loss are optional arguments defaulting to deepcrack and dice, respectively.
+**Notes**
+
+- Model is selected according to the config file and must be specified
+- Dataset and loss are optional arguments defaulting to deepcrack and dice, respectively.
 
 **Examples**
 ```sh
