@@ -6,36 +6,38 @@ datasets:
     cls_name: "CrackDataset"
     name: "DeepCrack"
     root: "data"
-    args: {}
+    args:
+      {}
 
   cracktree:
     cls_name: "CrackDataset"
     name: "CrackTree"
     root: "data"
-    args: {}
+    args:
+      {}
 
 models:
   deeplabv3:
-    cls_name: "DeepLabV3"
+    name: "DeepLabV3"
     args:
-      encoder_name: "resnet34"
+      encoder_name: "resnet50"
       encoder_weights: "imagenet"
       in_channels: 3
       classes: 1
 
-losses:
+loss:
   dice:
-    cls_name: "DiceLoss"
+    name: "DiceLoss"
+    args: {}
+  bce:
+    name: "SoftBCEWithLogitsLoss"
     args: {}
 
-  softbce:
-    cls_name: "SoftBCEWithLogitsLoss"
-    args:
-      {}
-
-  cross_entropy_rcf:
-    cls_name: "CrossEntropyRCFLoss"
-    args: {}
+# optimizer:
+#   name: "Adam"
+#   args:
+#     lr: 1.0e-3
+#     weight_decay: 0.0
 
 optimizer:
   name: "SGD"
