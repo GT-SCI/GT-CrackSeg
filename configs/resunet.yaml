@@ -16,25 +16,25 @@ datasets:
     
 models:
   resunet:
-    cls_name: "ResUnet"
+    name: "ResUnet"
     args:
-      encoder_name: "resnet34"
+      encoder_name: "resnet50"
       encoder_weights: "imagenet"
       in_channels: 3
       classes: 1
 
-losses:
+loss:
   dice:
-    cls_name: "DiceLoss"
+    name: "DiceLoss"
     args: {}
 
   softbce:
-    cls_name: "SoftBCEWithLogitsLoss"
+    name: "SoftBCEWithLogitsLoss"
     args:
       {}
 
   cross_entropy_rcf:
-    cls_name: "CrossEntropyRCFLoss"
+    name: "CrossEntropyRCFLoss"
     args: {}
 
 optimizer:
