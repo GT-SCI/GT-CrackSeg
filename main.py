@@ -31,7 +31,7 @@ def main():
     # Select model config
     cfg["model"] = cfg["models"][args.model]
     #Select loss config
-    cfg["loss"] = cfg["losses"][args.loss]
+    cfg["loss"] = cfg["loss"][args.loss]
     
     # Normalize and validate dataset key
     args.dataset = args.dataset.lower()
