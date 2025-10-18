@@ -27,14 +27,19 @@ data/
 
 ---
 
-## 2) Point the config to Crack500
+## 2) Point the config to your dataset 
 
 Open the config (`test.yaml`) used by `main.py` and set:
 
 ```yaml
+# Example with Cracktree
 dataset:
-  root: "data"
-  name: "dataset_name"#ex: "Crack500"
+  cracktree:
+    cls_name: "CrackDataset"
+    name: "CrackTree"
+    root: "data"
+    args:
+      {}
 ```
 
 This makes the dataset path resolve to `data/<dataset_name>/<Split>/<Subfolder>`.
