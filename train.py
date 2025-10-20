@@ -7,13 +7,13 @@ from utils import *
 def train_model(logger, cfg, train_dataloader, val_dataloader, model, criterion, optimizer, scheduler, device):
     logger.critical(cfg)
 
-    running_loss = 0
-    training_step = 0
     best_dice = 0.0
     model.to(device)
 
     for i in range(cfg["train"]["epochs"]):
         print(f"Epoch {i}: ")
+        running_loss = 0.0
+        training_step = 0
 
         for batch in tqdm(train_dataloader):
             training_step += 1
@@ -29,13 +29,14 @@ def train_model(logger, cfg, train_dataloader, val_dataloader, model, criterion,
 
             loss.backward()
             optimizer.step()
-            running_loss = running_loss + loss.item()
+            running_loss += loss.item()
 
         epoch_loss = running_loss / training_step
         scheduler.step()
 
         logger.critical(f"Epoch {i}")
         logger.critical(f"Epoch loss: {epoch_loss}")
+        print(f"Epoch Loss: {epoch_loss:.4f}\n")
 
         if (i + 1) % cfg["train"]["val_interval"] == 0:
             cur_metrics = validation(model.eval(), val_dataloader)

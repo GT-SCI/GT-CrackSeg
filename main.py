@@ -19,8 +19,7 @@ def main():
 
     set_seed(cfg["seed"])
 
-    #Select model from config
-    
+    # Select model from config
     models_block = cfg.get("models", {})
     model_key = next(iter(models_block))
     cfg["model"] = models_block[model_key] 
@@ -52,7 +51,8 @@ def main():
     logger = init_logging_logger(cfg)
 
     train_model(logger, cfg, train_dataloader, val_dataloader, model, criterion, optimizer, scheduler, device=get_device(cfg["device"]))
-    
+
+    print("Evaluation Results:")
     test_model(logger, cfg, test_dataloader, model, get_device(cfg["device"]))
 
 if __name__ == "__main__":
