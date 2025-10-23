@@ -16,7 +16,7 @@ models:
 
 loss:
   dice:
-    name: "BCEDice"
+    name: "SegambaBCEDice"
     args: {}
 #  bce:
 #    name: "SoftBCEWithLogitsLoss"

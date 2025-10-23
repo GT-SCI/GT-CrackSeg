@@ -15,9 +15,9 @@ class DiceLoss(nn.Module):
 
         return 1 - dc
 
-class BCEDice(nn.Module):
+class SegambaBCEDice(nn.Module):
     def __init__(self):
-        super(BCEDice, self).__init__()
+        super(SegambaBCEDice, self).__init__()
         self.bce_fn = nn.BCEWithLogitsLoss()
         self.dice_fn = DiceLoss()
 
