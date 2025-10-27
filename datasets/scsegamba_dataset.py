@@ -8,9 +8,11 @@ from torchvision import transforms
 
 
 class SCSegambaDataset(Dataset):
-    def __init__(self, ds_cfg, split='Train'):
+    def __init__(self, ds_cfg, split='Train', resize=(512, 512)):
         self.ds_cfg = ds_cfg
         dataset_path = os.path.join(ds_cfg["root"], ds_cfg["name"])
+
+        self.resize = resize
 
         self.img_folder = os.path.join(dataset_path, split, 'img')
         self.img_names = sorted(img_name for img_name in os.listdir(self.img_folder) if img_name.lower().endswith(('.jpg', '.jpeg', '.png')))
@@ -37,10 +39,8 @@ class SCSegambaDataset(Dataset):
         if len(lab.shape) == 3:
             lab = cv2.cvtColor(lab, cv2.COLOR_BGR2GRAY)
 
-        w = 512
-        h = 512
-
-        if w > 0 or h > 0:
+        if self.resize:
+            w, h = self.resize
             img = cv2.resize(img, (w, h), interpolation=cv2.INTER_CUBIC)
             lab = cv2.resize(lab, (w, h), interpolation=cv2.INTER_CUBIC)
 
