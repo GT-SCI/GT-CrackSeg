@@ -3,7 +3,7 @@ device: "cuda"
 
 datasets:
   deepcrack:
-    cls_name: "CrackDataset"
+    cls_name: "SCSegambaDataset"
     name: "DeepCrack"
     # TODO reset temporary dataset path to "data"
     root: "/lambda/nfs/seg-library/data"
@@ -18,22 +18,12 @@ loss:
   dice:
     name: "SegambaBCEDice"
     args: {}
-#  bce:
-#    name: "SoftBCEWithLogitsLoss"
-#    args: {}
 
 optimizer:
-  name: "SGD"
+  name: "AdamW"
   args:
     lr: 5.0e-4
-    momentum: 0.9
     weight_decay: 0.01
-
-# optimizer:
-#   name: "Adam"
-#   args:
-#     lr: 5.0e-4
-#     weight_decay: 0.01
 
 scheduler:
   name: "StepLR"
@@ -41,6 +31,6 @@ scheduler:
     step_size: 30
 
 train:
-  epochs: 10
-  batch_size: 8
-  val_interval: 5
+  epochs: 50
+  batch_size: 1
+  val_interval: 1
