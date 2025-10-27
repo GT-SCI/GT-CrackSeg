@@ -1,24 +1,26 @@
-from tqdm import tqdm
 import einops
 from PIL import Image
+from tqdm import tqdm
+
 from utils import *
 
 
 def train_model(logger, cfg, train_dataloader, val_dataloader, model, criterion, optimizer, scheduler, device):
     logger.critical(cfg)
-
-    best_dice = 0.0
     model.to(device)
+    best_dice = 0.0
 
     for i in range(cfg["train"]["epochs"]):
-        print(f"Epoch {i}: ")
         running_loss = 0.0
         training_step = 0
 
-        for batch in tqdm(train_dataloader):
+        pbar = tqdm(train_dataloader, desc=f"Epoch {i}")
+
+        for batch in pbar:
             training_step += 1
-            data, target, _ = batch
+            data, target, image_name = batch
             data, target = data.to(device), target.to(device)
+
             optimizer.zero_grad()
             pred = model(data)
 
@@ -30,13 +32,14 @@ def train_model(logger, cfg, train_dataloader, val_dataloader, model, criterion,
             loss.backward()
             optimizer.step()
             running_loss += loss.item()
+            pbar.set_description(f"Epoch {i} - Loss: {loss.item():.4f}")
 
         epoch_loss = running_loss / training_step
         scheduler.step()
 
         logger.critical(f"Epoch {i}")
         logger.critical(f"Epoch loss: {epoch_loss}")
-        print(f"Epoch Loss: {epoch_loss:.4f}\n")
+        print(f"\n{'Epoch Loss:':<16}{epoch_loss:.4f}")
 
         if (i + 1) % cfg["train"]["val_interval"] == 0:
             cur_metrics = validation(model.eval(), val_dataloader)
@@ -129,7 +132,7 @@ def validation(model, dataloader, device="cuda", save_img=False, root_dir=None):
         "Recall": dataset_avg(totals, best_threshold, "recall"),
         "IoU": dataset_avg(totals, best_threshold, "iou"),
         # "Pixel Accuracy": avg(totals, best_threshold, "accuracy"),
-        "Threshold": best_threshold,
+        # "Threshold": best_threshold,
     }
 
     model.train()
