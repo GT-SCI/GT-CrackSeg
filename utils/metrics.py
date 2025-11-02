@@ -52,3 +52,39 @@ def pixel_accuracy(preds, masks):
         return 1.0 if pred_cls.sum().item() == 0 else 0.0
     else:
         return intersection / total if total>0 else 0.0
+        
+def f1_score(precision, recall):
+    if precision + recall == 0:
+        return 0.0
+    return 2 * precision * recall / (precision + recall)
+
+def compute_ods(totals, thresholds):
+    best_f1 = 0.0
+    best_threshold = thresholds[0]
+    
+    for threshold in thresholds:
+        if totals[threshold]["samples"] == 0:
+            continue
+        avg_precision = totals[threshold]["precision"] / totals[threshold]["samples"]
+        avg_recall = totals[threshold]["recall"] / totals[threshold]["samples"]
+        f1 = f1_score(avg_precision, avg_recall)
+        if f1 > best_f1:
+            best_f1 = f1
+            best_threshold = threshold
+    return best_f1
+
+def compute_ois(per_image_metrics, thresholds):
+    total_f1 = 0.0
+    num_images = len(per_image_metrics)
+    
+    for img_metrics in per_image_metrics:
+        best_f1 = 0.0
+        for threshold in thresholds:
+            precision = img_metrics[threshold]["precision"]
+            recall = img_metrics[threshold]["recall"]
+            f1 = f1_score(precision, recall)
+            if f1 > best_f1:
+                best_f1 = f1
+        total_f1 += best_f1
+        
+    return total_f1 / num_images if num_images > 0 else 0.0
