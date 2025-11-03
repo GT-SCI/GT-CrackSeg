@@ -3,10 +3,9 @@ device: "cuda"
 
 datasets:
   deepcrack:
-    cls_name: "SCSegambaDataset"
+    cls_name: "CrackDataset"
     name: "DeepCrack"
-    # TODO reset temporary dataset path to "data"
-    root: "/lambda/nfs/seg-library/data"
+    root: "data"
     args: {}
 
 models:
