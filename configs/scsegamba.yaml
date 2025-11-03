@@ -1,0 +1,35 @@
+seed: 42
+device: "cuda"
+
+datasets:
+  deepcrack:
+    cls_name: "CrackDataset"
+    name: "DeepCrack"
+    root: "data"
+    args: {}
+
+models:
+  scsegamba:
+    name: "SCSegamba"
+    args: {}
+
+loss:
+  dice:
+    name: "SegambaBCEDice"
+    args: {}
+
+optimizer:
+  name: "AdamW"
+  args:
+    lr: 5.0e-4
+    weight_decay: 0.01
+
+scheduler:
+  name: "StepLR"
+  args:
+    step_size: 30
+
+train:
+  epochs: 50
+  batch_size: 1
+  val_interval: 1
