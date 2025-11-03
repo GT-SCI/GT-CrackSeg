@@ -11,8 +11,14 @@ dependencies:
   - tqdm
   - einops
   - pip:
-      - torch
-      - torchvision
-      - torchaudio
+      - torch==2.8.0+cu128
+      - torchvision==0.23.0+cu128
+      - torchaudio==2.8.0+cu128
+      - --extra-index-url https://download.pytorch.org/whl/cu128
       - segmentation-models-pytorch
       - timm
+      - mmcv-full==1.7.2
+      - openmim==0.3.9
+      - mamba-ssm==2.2.6.post3
+      - opencv-python
+      - matplotlib
