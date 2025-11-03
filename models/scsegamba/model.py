@@ -1,3 +1,5 @@
+# Includes adapted code from SCSegamba: https://github.com/Karl1109/SCSegamba
+
 from torch import nn
 from ._mmcls.SAVSS_dev.models.SAVSS.SAVSS import SAVSS
 from .MFS import MFS

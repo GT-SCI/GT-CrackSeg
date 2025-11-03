@@ -1,3 +1,5 @@
+# Includes adapted code from SCSegamba: https://github.com/Karl1109/SCSegamba
+
 from torch import nn
 
 class DiceLoss(nn.Module):

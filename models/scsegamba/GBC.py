@@ -1,3 +1,5 @@
+# Includes adapted code from SCSegamba: https://github.com/Karl1109/SCSegamba
+
 import torch.nn as nn
 
 
