@@ -65,8 +65,8 @@ class CrackDataset(Dataset):
         img_path = os.path.join(self.img_folder, self.img_names[idx])
         anno_path = os.path.join(self.anno_folder, self.anno_names[idx])
         if self.ds_cfg["name"] and self.ds_cfg["name"] != "CrackTree":
-            img = Image.open(img_path).resize((448,448)).convert('RGB')
-            anno = Image.open(anno_path).resize((448,448)).convert('L')
+            img = Image.open(img_path).resize((512,512)).convert('RGB')
+            anno = Image.open(anno_path).resize((512,512)).convert('L')
         else:
             img = Image.open(img_path).convert('RGB')
             anno = Image.open(anno_path).convert('L')
