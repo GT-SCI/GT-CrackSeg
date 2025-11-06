@@ -162,8 +162,8 @@ def validation(model, dataloader, device="cuda", save_img=False, root_dir=None):
     best_threshold = max(thresholds, key=lambda threshold: dataset_avg(totals, threshold, "dice"))
 
     # Compute ODS and OIS metrics
-    ods_f1 = compute_ods(totals, thresholds)
-    ois_f1 = compute_ois(per_image_metrics, thresholds)
+    ods_f1 = compute_ods(totals, thresholds, best_threshold)
+    ois_f1 = compute_ois(per_image_metrics, thresholds, best_threshold)
 
     metrics_summary = {
         "Dice": dataset_avg(totals, best_threshold, "dice"),
