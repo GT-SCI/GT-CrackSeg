@@ -58,7 +58,7 @@ def f1_score(precision, recall):
         return 0.0
     return 2 * precision * recall / (precision + recall)
 
-def compute_ods(totals, thresholds, best_threshold):
+def compute_ods(totals, best_threshold):
     if totals[best_threshold]["samples"] == 0:
         return 0.0
     
@@ -67,7 +67,7 @@ def compute_ods(totals, thresholds, best_threshold):
     
     return f1_score(avg_precision, avg_recall)
 
-def compute_ois(per_image_metrics, thresholds, best_threshold):
+def compute_ois(per_image_metrics, best_threshold):
     total_f1 = 0.0
     num_images = len(per_image_metrics)
     
