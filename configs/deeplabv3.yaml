@@ -16,6 +16,12 @@ datasets:
     args:
       {}
 
+  tut:
+    cls_name: "CrackDataset"
+    name: "TUT"
+    root: "data"
+    args: {}
+
 models:
   deeplabv3:
     name: "DeepLabV3"
