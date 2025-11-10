@@ -36,11 +36,11 @@ Datasets should follow this directory structure and image-mask pairing:
 ```text
 data/{dataset_name}/
 |-- Train/
-│   |-- img/      # input images
-│   |-- anno/     # binary masks
+|   |-- img/      # input images
+|   |-- anno/     # binary masks
 |-- Val/
-│   |-- img/
-│   |-- anno/
+|   |-- img/
+|   |-- anno/
 |-- Test/
     |-- img/
     |-- anno/

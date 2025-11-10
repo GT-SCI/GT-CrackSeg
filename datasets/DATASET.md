@@ -7,17 +7,17 @@ The [dataset loader](datasets/base_dataset.py) expects the following directory l
 ```text
 data/{dataset_name}/
 |-- Train/
-│   |-- img/      # input images
-│   |-- anno/     # binary masks
+|   |-- img/      # input images
+|   |-- anno/     # binary masks
 |-- Val/
-│   |-- img/
-│   |-- anno/
+|   |-- img/
+|   |-- anno/
 |-- Test/
     |-- img/
     |-- anno/
 ```
 
-- If you'd like to use a different structure, see the instructions in [Section 3].
+- If you'd like to use a different structure, see the instructions in [Section 3](#3-alternative-directory-structure).
 
 ---
 
