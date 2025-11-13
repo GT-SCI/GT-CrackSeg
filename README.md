@@ -48,7 +48,7 @@ data/{dataset_name}/
 
 - For more details, see the [Dataset Guide](datasets/DATASET.md).
 
-## Usage Example
+## Usage
 
 ```sh
 python main.py -c <model_config> --dataset <dataset_name>  --loss <loss_name>
@@ -62,6 +62,25 @@ python -m main -c configs/resunet.yaml --dataset deepcrack --loss dice
 # Train DeepLabV3 on Cracktree with Dice loss
 python -m main -c configs/deeplabv3.yaml --dataset cracktree --loss dice
 ```
+## Testing
+
+Verify that all the models build and run properly with local unit tests using dummy tensors for fast validation without requiring datasets
+
+```sh
+# Install pytest
+pip install pytest
+
+# Run all model tests
+pytest test_models.py -v
+```
+
+**Example output:**
+```sh
+test_models.py::test_model_forward_on_cpu[ResUnet-model_args0] PASSED     [ 10%]
+test_models.py::test_model_forward_on_cpu[DeepLabV3-model_args1] PASSED   [ 20%]
+test_models.py::test_model_forward_on_cpu[SegFormer-model_args2] PASSED   [ 30%]
+```
+...
 
 ## Release History
 * 0.1
