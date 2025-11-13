@@ -48,7 +48,7 @@ data/{dataset_name}/
 
 - For more details, see the [Dataset Guide](datasets/DATASET.md).
 
-## Usage Example
+## Usage
 
 ```sh
 python main.py -c <model_config> --dataset <dataset_name>  --loss <loss_name>
@@ -62,6 +62,7 @@ python -m main -c configs/resunet.yaml --dataset deepcrack --loss dice
 # Train DeepLabV3 on Cracktree with Dice loss
 python -m main -c configs/deeplabv3.yaml --dataset cracktree --loss dice
 ```
+
 
 ## Release History
 * 0.1
