@@ -57,10 +57,10 @@ python main.py -c <model_config> --dataset <dataset_name>  --loss <loss_name>
 **Examples**
 ```sh
 # Train ResUNet on Deepcrack with Dice loss
-python -m main -c configs/resunet.yaml --dataset deepcrack --loss dice
+python -m main -c resunet.yaml --dataset deepcrack --loss dice
 
 # Train DeepLabV3 on Cracktree with Dice loss
-python -m main -c configs/deeplabv3.yaml --dataset cracktree --loss dice
+python -m main -c deeplabv3.yaml --dataset cracktree --loss dice
 ```
 
 
