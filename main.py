@@ -3,19 +3,23 @@ import yaml
 from utils import *
 from train import *
 from test import *
+from pathlib import Path
 import os
 import time
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("-c", "--config", type=str, default=None)
+    parser.add_argument("-c", "--config", type=str, default="deeplabv3.yaml")
     parser.add_argument("--dataset", type=str, default="deepcrack")
     parser.add_argument("--loss", type=str, default="dice")
-
     args = parser.parse_args()
 
-    with open(args.config, "r") as f:
-        cfg = yaml.safe_load(f)
+    # Build the path to the config file
+    root = Path(__file__).parent
+    config_path = root.joinpath("configs", args.config)
+
+    with open(config_path, "r") as config_file:
+        cfg = yaml.safe_load(config_file)
 
     set_seed(cfg["seed"])
 
