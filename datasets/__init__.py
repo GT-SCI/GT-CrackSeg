@@ -1,1 +1,3 @@
-from .base_dataset import *
+from .base_dataset import CrackDataset
+
+__all__ = [CrackDataset]

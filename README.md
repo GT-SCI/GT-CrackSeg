@@ -23,12 +23,12 @@ Each model includes a standalone configuration file defining its architecture an
 
 | Model | Config 
 |---|---|
-| ResUNet | [resunet](configs/resunet.yaml) 
-| DeepLabV3 | [deeplabv3](configs/deeplabv3.yaml) 
-| SegFormer | [segformer](configs/segformer.yaml) 
-| DPT | [dpt](configs/dpt.yaml)
-| CrackFormerII | [crackformerii](configs/crackformerii.yaml)
-| SCSegamba | [scsegamba](configs/scsegamba.yaml)
+| ResUNet | [resunet](configs/resunet.yml) 
+| DeepLabV3 | [deeplabv3](configs/deeplabv3.yml) 
+| SegFormer | [segformer](configs/segformer.yml) 
+| DPT | [dpt](configs/dpt.yml)
+| CrackFormerII | [crackformerii](configs/crackformerii.yml)
+| SCSegamba | [scsegamba](configs/scsegamba.yml)
 
 ## Dataset Requirements
 

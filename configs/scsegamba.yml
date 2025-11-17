@@ -5,7 +5,7 @@ datasets:
   deepcrack:
     cls_name: "CrackDataset"
     name: "DeepCrack"
-    root: "data"
+    root: "/home/ubuntu/seg-library/data"
     args: {}
 
   tut:

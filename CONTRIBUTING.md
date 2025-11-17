@@ -55,3 +55,19 @@ test_models.py::test_model_forward_on_cpu[CrackFormerII-model_args4] PASSED [ 50
 ======================== 10 passed in 45.2s ========================
 ```
 
+### Code Formatting
+
+We use Ruff for linting and formatting. Install it with:
+```sh
+pip install ruff
+```
+
+Before opening a PR, make sure your changes pass all Ruff linting and formatting checks:
+
+```sh
+# Check lint and formatting
+make lint
+
+# Apply fixes
+make lint-fix
+```
