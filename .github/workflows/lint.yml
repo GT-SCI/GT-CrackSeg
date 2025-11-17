@@ -23,4 +23,4 @@ jobs:
         run: ruff check .
 
       - name: Format Check
-        run: ruff -diff format .
+        run: ruff format --check .
