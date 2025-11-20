@@ -31,9 +31,10 @@ optimizer:
     weight_decay: 0.01
 
 scheduler:
-  name: "StepLR"
+  name: "PolyLR"
   args:
-    step_size: 30
+    min_lr: 1.0e-6
+    start_epoch: 0
 
 train:
   epochs: 50
