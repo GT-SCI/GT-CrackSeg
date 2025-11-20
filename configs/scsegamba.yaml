@@ -8,6 +8,12 @@ datasets:
     root: "data"
     args: {}
 
+  tut:
+    cls_name: "CrackDataset"
+    name: "TUT"
+    root: "data"
+    args: {}
+
 models:
   scsegamba:
     name: "SCSegamba"

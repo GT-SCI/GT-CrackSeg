@@ -13,7 +13,13 @@ datasets:
     name: "CrackTree"
     root: "data"
     args: {}
-    
+
+  tut:
+    cls_name: "CrackDataset"
+    name: "TUT"
+    root: "data"
+    args: {}
+
 models:
   resunet:
     name: "ResUnet"

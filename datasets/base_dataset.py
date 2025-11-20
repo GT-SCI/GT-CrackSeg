@@ -26,7 +26,7 @@ class CrackDataset(Dataset):
         # self.anno_names = [anno_name for anno_name in os.listdir(self.anno_folder) if 'jpg' in anno_name or 'png' in anno_name]
         self.anno_names = self.img_names
         
-        if ds_cfg["name"] == 'Crack500' or ds_cfg["name"] == 'DeepCrack':
+        if ds_cfg["name"] in ("Crack500", "DeepCrack", "TUT"):
             self.anno_names = [image_name.split('.')[0]+'.png' for image_name in self.img_names]
         elif ds_cfg["name"] == 'CrackTree':
             self.anno_names = [image_name.split('.')[0] + '.bmp' for image_name in self.img_names]
