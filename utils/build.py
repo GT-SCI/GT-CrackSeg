@@ -6,15 +6,13 @@ import time
 
 import numpy as np
 import torch
+from mmengine.optim.scheduler.lr_scheduler import PolyLR
 from torch.utils.data import DataLoader
 
 import datasets
 import losses
-import numpy as np
-import logging
-import time
-from mmengine.optim.scheduler.lr_scheduler import PolyLR
 import models
+
 
 def build_from_cfg(cfg):
     # Dataset
@@ -37,19 +35,19 @@ def build_from_cfg(cfg):
     optimizer = opt_cls(model.parameters(), **cfg['optimizer'].get('args', {}))
     # Scheduler
     scheduler = None
-    if cfg.get("scheduler", {}).get("name"):
-        scheduler_name = cfg["scheduler"]["name"]
-        scheduler_args = cfg["scheduler"].get("args", {})
+    if cfg.get('scheduler', {}).get('name'):
+        scheduler_name = cfg['scheduler']['name']
+        scheduler_args = cfg['scheduler'].get('args', {})
         # Use PolyLR from mmengine if specified, otherwise load standard torch scheduler
-        if scheduler_name == "PolyLR":
+        if scheduler_name == 'PolyLR':
             scheduler = PolyLR(
                 optimizer,
-                eta_min=float(scheduler_args.get("min_lr", 1e-6)),
-                begin=int(scheduler_args.get("start_epoch", 0)),
-                end=cfg["train"]["epochs"],
+                eta_min=float(scheduler_args.get('min_lr', 1e-6)),
+                begin=int(scheduler_args.get('start_epoch', 0)),
+                end=cfg['train']['epochs'],
             )
         else:
-            scheduler_module = importlib.import_module("torch.optim.lr_scheduler")
+            scheduler_module = importlib.import_module('torch.optim.lr_scheduler')
             scheduler_cls = getattr(scheduler_module, scheduler_name)
             scheduler = scheduler_cls(optimizer, **scheduler_args)
 
