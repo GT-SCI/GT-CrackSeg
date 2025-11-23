@@ -1,4 +1,5 @@
 import argparse
+from pathlib import Path
 
 import yaml
 
@@ -9,14 +10,18 @@ from utils.build import build_from_cfg, get_device, init_logging_logger, set_see
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('-c', '--config', type=str, default=None)
+    parser.add_argument('-c', '--config', type=str, default='deeplabv3.yml')
     parser.add_argument('--dataset', type=str, default='deepcrack')
     parser.add_argument('--loss', type=str, default='dice')
-
     args = parser.parse_args()
 
-    with open(args.config, 'r') as f:
-        cfg = yaml.safe_load(f)
+    # Build the path to the config file
+    root = Path(__file__).parent
+    config_path = root.joinpath('configs', args.config)
+    args = parser.parse_args()
+
+    with open(config_path, 'r') as config_file:
+        cfg = yaml.safe_load(config_file)
 
     set_seed(cfg['seed'])
 
