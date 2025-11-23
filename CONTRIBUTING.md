@@ -38,7 +38,7 @@ CrackSeg uses pytest to run unit tests. The tests automatically discover all mod
 pip install pytest
 
 # Run all model tests
-pytest test_models.py -v
+pytest tests -v
 ```
 
 **Expected Output:**
