@@ -1,8 +1,9 @@
+import os
+
+import numpy as np
+from PIL import Image
 from torch.utils.data import Dataset
 from torchvision import transforms
-from PIL import Image
-import numpy as np
-import os
 
 ANNOTATION_EXTENSION_MAP = {
     'Crack500': '.png',
@@ -10,6 +11,7 @@ ANNOTATION_EXTENSION_MAP = {
     'CrackTree': '.bmp',
     'TUT': '.png',
 }
+
 
 class CrackDataset(Dataset):
     def __init__(self, ds_cfg, split='Train', data_ratio=1.0):
@@ -26,24 +28,19 @@ class CrackDataset(Dataset):
 
         # Sorted list of image filenames
         self.img_names = sorted(
-            img_name
-            for img_name in os.listdir(self.img_folder)
-            if img_name.lower().endswith(('.jpg', '.jpeg', '.png'))
+            img_name for img_name in os.listdir(self.img_folder) if img_name.lower().endswith(('.jpg', '.jpeg', '.png'))
         )
 
         anno_ext = ANNOTATION_EXTENSION_MAP.get(dataset_name)
 
         if anno_ext:
             # Annotation filenames based on the image names with the dataset’s mask extension
-            self.anno_names = [
-                os.path.splitext(name)[0] + anno_ext
-                for name in self.img_names
-            ]
+            self.anno_names = [os.path.splitext(name)[0] + anno_ext for name in self.img_names]
         else:
             self.anno_names = self.img_names
 
         if len(self.img_names) != len(self.anno_names):
-            raise ValueError("The number of images and masks does not match.")
+            raise ValueError('The number of images and masks does not match.')
 
         # Subsample the dataset to the specified data_ratio
         if 0.0 < data_ratio < 1.0:
@@ -55,24 +52,28 @@ class CrackDataset(Dataset):
 
     def _build_transform(self, split):
         if split == 'Train':
-            return transforms.Compose([
-                RescaleImg(),
-                DataAugmentation(flip_prob=0.5), # Images flipped with probability of 0.5
-                ToTensorNormalize()
-            ])
+            return transforms.Compose(
+                [
+                    RescaleImg(),
+                    DataAugmentation(flip_prob=0.5),  # Images flipped with probability of 0.5
+                    ToTensorNormalize(),
+                ]
+            )
         else:
-            return transforms.Compose([
-                RescaleImg(),
-                DataAugmentation(flip_prob=0.0), # Images not flipped
-                ToTensorNormalize()
-            ])
+            return transforms.Compose(
+                [
+                    RescaleImg(),
+                    DataAugmentation(flip_prob=0.0),  # Images not flipped
+                    ToTensorNormalize(),
+                ]
+            )
 
     def __len__(self):
         return len(self.img_names)
 
     def __getitem__(self, idx):
         if idx >= len(self.img_names):
-            raise IndexError("Sample index out of range.")
+            raise IndexError('Sample index out of range.')
 
         img_path = os.path.join(self.img_folder, self.img_names[idx])
         anno_path = os.path.join(self.anno_folder, self.anno_names[idx])
@@ -81,7 +82,7 @@ class CrackDataset(Dataset):
         anno = Image.open(anno_path).convert('L')
 
         # Skip resizing for CrackTree since its thin cracks degrade with resizing
-        if self.ds_cfg["name"] != "CrackTree":
+        if self.ds_cfg['name'] != 'CrackTree':
             img = img.resize((512, 512))
             anno = anno.resize((512, 512))
 

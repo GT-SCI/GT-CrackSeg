@@ -7,7 +7,9 @@ class BottConv(nn.Module):
     def __init__(self, in_channels, out_channels, mid_channels, kernel_size, stride=1, padding=0, bias=True):
         super(BottConv, self).__init__()
         self.pointwise_1 = nn.Conv2d(in_channels, mid_channels, 1, bias=bias)
-        self.depthwise = nn.Conv2d(mid_channels, mid_channels, kernel_size, stride, padding, groups=mid_channels, bias=False)
+        self.depthwise = nn.Conv2d(
+            mid_channels, mid_channels, kernel_size, stride, padding, groups=mid_channels, bias=False
+        )
         self.pointwise_2 = nn.Conv2d(mid_channels, out_channels, 1, bias=False)
 
     def forward(self, x):
@@ -31,25 +33,25 @@ class GBC(nn.Module):
         self.block1 = nn.Sequential(
             BottConv(in_channels, in_channels, in_channels // 8, 3, 1, 1),
             get_norm_layer(norm_type, in_channels, in_channels // 16),
-            nn.ReLU()
+            nn.ReLU(),
         )
 
         self.block2 = nn.Sequential(
             BottConv(in_channels, in_channels, in_channels // 8, 3, 1, 1),
             get_norm_layer(norm_type, in_channels, in_channels // 16),
-            nn.ReLU()
+            nn.ReLU(),
         )
 
         self.block3 = nn.Sequential(
             BottConv(in_channels, in_channels, in_channels // 8, 1, 1, 0),
             get_norm_layer(norm_type, in_channels, in_channels // 16),
-            nn.ReLU()
+            nn.ReLU(),
         )
 
         self.block4 = nn.Sequential(
             BottConv(in_channels, in_channels, in_channels // 8, 1, 1, 0),
             get_norm_layer(norm_type, in_channels, 16),
-            nn.ReLU()
+            nn.ReLU(),
         )
 
     def forward(self, x):

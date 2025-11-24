@@ -23,12 +23,12 @@ Each model includes a standalone configuration file defining its architecture an
 
 | Model | Config 
 |---|---|
-| ResUNet | [resunet](configs/resunet.yaml) 
-| DeepLabV3 | [deeplabv3](configs/deeplabv3.yaml) 
-| SegFormer | [segformer](configs/segformer.yaml) 
-| DPT | [dpt](configs/dpt.yaml)
-| CrackFormerII | [crackformerii](configs/crackformerii.yaml)
-| SCSegamba | [scsegamba](configs/scsegamba.yaml)
+| ResUNet | [resunet.yml](configs/resunet.yml) 
+| DeepLabV3 | [deeplabv3.yml](configs/deeplabv3.yml) 
+| SegFormer | [segformer.yml](configs/segformer.yml) 
+| DPT | [dpt.yml](configs/dpt.yml)
+| CrackFormerII | [crackformerii.yml](configs/crackformerii.yml)
+| SCSegamba | [scsegamba.yml](configs/scsegamba.yml)
 
 ## Dataset Requirements
 
@@ -51,19 +51,22 @@ data/{dataset_name}/
 ## Usage
 
 ```sh
-python main.py -c <model_config> --dataset <dataset_name>  --loss <loss_name>
+All arguments are optional. 
+When no arguments are specified, the defaults are the DeepLabV3 model, the DeepCrack dataset, and the preset loss function.
+
+python -m main [-c MODEL_CONFIG] [--dataset DATASET] [--loss LOSS]
 ```
 
 **Examples**
 ```sh
-# Default run (uses DeepLabV3 on DeepCrack)
+# Default run (uses the DeepLabV3 model on the DeepCrack dataset)
 python -m main
 
-# Train ResUNet on DeepCrack with Dice loss
-python -m main -c resunet.yaml --dataset deepcrack --loss dice
+# Train ResUNet on DeepCrack
+python -m main -c resunet.yml --dataset deepcrack
 
 # Train DeepLabV3 on CrackTree with Dice loss
-python -m main -c deeplabv3.yaml --dataset cracktree --loss dice
+python -m main -c deeplabv3.yml --dataset cracktree --loss dice
 ```
 
 
