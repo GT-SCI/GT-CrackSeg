@@ -1,8 +1,8 @@
-from .res_unet import *
-from .deeplabv3 import DeepLabV3
-from .segformer import SegFormer
-from .dpt import DPT
 from .crackformerii import CrackFormerII
+from .deeplabv3 import DeepLabV3
+from .dpt import DPT
+from .res_unet import ResUnet
 from .scsegamba import SCSegamba
+from .segformer import SegFormer
 
-__all__ = ["ResUnet", "DeepLabV3", "SegFormer",  "CrackFormerII", "DPT", "SCSegamba"]
+__all__ = ['ResUnet', 'DeepLabV3', 'SegFormer', 'CrackFormerII', 'DPT', 'SCSegamba']

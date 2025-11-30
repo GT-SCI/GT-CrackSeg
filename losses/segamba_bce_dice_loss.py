@@ -2,8 +2,9 @@
 
 from torch import nn
 
+
 class DiceLoss(nn.Module):
-    def __init__(self, smooth=1., dims=(-2, -1)):
+    def __init__(self, smooth=1.0, dims=(-2, -1)):
         super(DiceLoss, self).__init__()
         self.smooth = smooth
         self.dims = dims
@@ -16,6 +17,7 @@ class DiceLoss(nn.Module):
         dc = dc.mean()
 
         return 1 - dc
+
 
 class SegambaBCEDice(nn.Module):
     def __init__(self):

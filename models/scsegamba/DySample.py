@@ -27,20 +27,20 @@ class DySample(nn.Module):
         self.groups = groups
         assert style in ['lp', 'pl']
         if style == 'pl':
-            assert in_channels >= scale ** 2 and in_channels % scale ** 2 == 0
+            assert in_channels >= scale**2 and in_channels % scale**2 == 0
         assert in_channels >= groups and in_channels % groups == 0
 
         if style == 'pl':
-            in_channels = in_channels // scale ** 2
+            in_channels = in_channels // scale**2
             out_channels = 2 * groups
         else:
-            out_channels = 2 * groups * scale ** 2
+            out_channels = 2 * groups * scale**2
 
         self.offset = nn.Conv2d(in_channels, out_channels, 1)
         normal_init(self.offset, std=0.001)
         if dyscope:
             self.scope = nn.Conv2d(in_channels, out_channels, 1, bias=False)
-            constant_init(self.scope, val=0.)
+            constant_init(self.scope, val=0.0)
 
         self.register_buffer('init_pos', self._init_pos())
 
@@ -61,13 +61,20 @@ class DySample(nn.Module):
 
         # TODO (keyprocedure): Figure out why coords becomes non-contiguous in our pipeline
         # .contiguous() added to avoid runtime error:
-        # "view size is not compatible with input tensor's size and stride (at least one dimension spans across two contiguous subspaces)"
+        # "view size is not compatible with input tensor's size and stride
+        # (at least one dimension spans across two contiguous subspaces)"
         coords = coords.contiguous()
 
-        coords = F.pixel_shuffle(coords.view(B, -1, H, W), self.scale).view(
-            B, 2, -1, self.scale * H, self.scale * W).permute(0, 2, 3, 4, 1).contiguous().flatten(0, 1)
-        return F.grid_sample(x.reshape(B * self.groups, -1, H, W), coords, mode='bilinear',
-                             align_corners=False, padding_mode="border").view(B, -1, self.scale * H, self.scale * W)
+        coords = (
+            F.pixel_shuffle(coords.view(B, -1, H, W), self.scale)
+            .view(B, 2, -1, self.scale * H, self.scale * W)
+            .permute(0, 2, 3, 4, 1)
+            .contiguous()
+            .flatten(0, 1)
+        )
+        return F.grid_sample(
+            x.reshape(B * self.groups, -1, H, W), coords, mode='bilinear', align_corners=False, padding_mode='border'
+        ).view(B, -1, self.scale * H, self.scale * W)
 
     def forward_lp(self, x):
         if hasattr(self, 'scope'):

@@ -1,11 +1,13 @@
 # Modified from CrackFormer-II by LouisNUST: https://github.com/LouisNUST/CrackFormer-II
 
 import math
+
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from losses import CrossEntropyRCFLoss
 from timm.layers import DropPath, trunc_normal_
+
+from losses import CrossEntropyRCFLoss
 
 
 class DWConv(nn.Module):
@@ -28,9 +30,7 @@ def Conv3X3(in_, out):
 
 
 class Mlp(nn.Module):
-    def __init__(
-        self, in_features, out_features, act_layer=nn.GELU, drop=0.0, linear=False
-    ):
+    def __init__(self, in_features, out_features, act_layer=nn.GELU, drop=0.0, linear=False):
         super().__init__()
 
         out_features = out_features or in_features
@@ -103,29 +103,19 @@ class LocalSABlock(nn.Module):
 
         self.softmax = nn.Softmax(dim=-1)
 
-        self.embedding = nn.Parameter(
-            torch.randn([self.kk, self.uu, 1, m, m]), requires_grad=True
-        )
+        self.embedding = nn.Parameter(torch.randn([self.kk, self.uu, 1, m, m]), requires_grad=True)
 
     def forward(self, x):
         n_batch, C, w, h = x.size()
-        queries = self.queries(x).view(
-            n_batch, self.heads, self.kk, w * h
-        )  # b, heads, k , w * h
-        softmax = self.softmax(
-            self.keys(x).view(n_batch, self.kk, self.uu, w * h)
-        )  # b, k, uu, w * h
-        values = self.values(x).view(
-            n_batch, self.vv, self.uu, w * h
-        )  # b, v, uu, w * h
-        content = torch.einsum("bkum,bvum->bkv", (softmax, values))
-        content = torch.einsum("bhkn,bkv->bhvn", (queries, content))
+        queries = self.queries(x).view(n_batch, self.heads, self.kk, w * h)  # b, heads, k , w * h
+        softmax = self.softmax(self.keys(x).view(n_batch, self.kk, self.uu, w * h))  # b, k, uu, w * h
+        values = self.values(x).view(n_batch, self.vv, self.uu, w * h)  # b, v, uu, w * h
+        content = torch.einsum('bkum,bvum->bkv', (softmax, values))
+        content = torch.einsum('bhkn,bkv->bhvn', (queries, content))
         values = values.view(n_batch, self.uu, -1, w, h)
-        context = F.conv3d(
-            values, self.embedding, padding=(0, self.padding, self.padding)
-        )
+        context = F.conv3d(values, self.embedding, padding=(0, self.padding, self.padding))
         context = context.view(n_batch, self.kk, self.vv, w * h)
-        context = torch.einsum("bhkn,bkvn->bhvn", (queries, context))
+        context = torch.einsum('bhkn,bkvn->bhvn', (queries, context))
 
         out = content + context
         out = out.contiguous().view(n_batch, -1, w, h)
@@ -288,7 +278,7 @@ class Fuse(nn.Module):
         outputs = self.nn(outputs)
         outputs = attention * outputs
         outputs = self.conv(outputs)
-        outputs = F.interpolate(outputs, scale_factor=self.scale, mode="bilinear")
+        outputs = F.interpolate(outputs, scale_factor=self.scale, mode='bilinear')
         return outputs
 
 
@@ -298,9 +288,7 @@ class Down1(nn.Module):
 
         self.nn1 = ConvRelu(3, 64)
         self.nn2 = Trans_EB(64, 64)
-        self.patch_embed = torch.nn.MaxPool2d(
-            kernel_size=2, stride=2, return_indices=True
-        )
+        self.patch_embed = torch.nn.MaxPool2d(kernel_size=2, stride=2, return_indices=True)
 
     def forward(self, inputs):
         scale1_1 = self.nn1(inputs)
@@ -316,9 +304,7 @@ class Down2(nn.Module):
 
         self.nn1 = Trans_EB(64, 128)
         self.nn2 = Trans_EB(128, 128)
-        self.patch_embed = torch.nn.MaxPool2d(
-            kernel_size=2, stride=2, return_indices=True
-        )
+        self.patch_embed = torch.nn.MaxPool2d(kernel_size=2, stride=2, return_indices=True)
 
     def forward(self, inputs):
         scale2_1 = self.nn1(inputs)
@@ -335,9 +321,7 @@ class Down3(nn.Module):
         self.nn1 = Trans_EB(128, 256)
         self.nn2 = Trans_EB(256, 256)
         self.nn3 = Trans_EB(256, 256)
-        self.patch_embed = torch.nn.MaxPool2d(
-            kernel_size=2, stride=2, return_indices=True
-        )
+        self.patch_embed = torch.nn.MaxPool2d(kernel_size=2, stride=2, return_indices=True)
 
     def forward(self, inputs):
         scale3_1 = self.nn1(inputs)
@@ -355,9 +339,7 @@ class Down4(nn.Module):
         self.nn1 = Trans_EB(256, 512)
         self.nn2 = Trans_EB(512, 512)
         self.nn3 = Trans_EB(512, 512)
-        self.patch_embed = torch.nn.MaxPool2d(
-            kernel_size=2, stride=2, return_indices=True
-        )
+        self.patch_embed = torch.nn.MaxPool2d(kernel_size=2, stride=2, return_indices=True)
 
     def forward(self, inputs):
         scale4_1 = self.nn1(inputs)
@@ -375,9 +357,7 @@ class Down5(nn.Module):
         self.nn1 = Trans_EB(512, 512)
         self.nn2 = Trans_EB(512, 512)
         self.nn3 = Trans_EB(512, 512)
-        self.patch_embed = torch.nn.MaxPool2d(
-            kernel_size=2, stride=2, return_indices=True
-        )
+        self.patch_embed = torch.nn.MaxPool2d(kernel_size=2, stride=2, return_indices=True)
 
     def forward(self, inputs):
         scale5_1 = self.nn1(inputs)
@@ -397,9 +377,7 @@ class Up1(nn.Module):
         self.inv_patch_embed = torch.nn.MaxUnpool2d(2, 2)
 
     def forward(self, inputs, indices, output_shape):
-        outputs = self.inv_patch_embed(
-            inputs, indices=indices, output_size=output_shape
-        )
+        outputs = self.inv_patch_embed(inputs, indices=indices, output_size=output_shape)
         scale1_3 = self.nn1(outputs)
         scale1_4 = self.nn2(scale1_3)
         return scale1_3, scale1_4
@@ -414,9 +392,7 @@ class Up2(nn.Module):
         self.inv_patch_embed = torch.nn.MaxUnpool2d(2, 2)
 
     def forward(self, inputs, indices, output_shape):
-        outputs = self.inv_patch_embed(
-            inputs, indices=indices, output_size=output_shape
-        )
+        outputs = self.inv_patch_embed(inputs, indices=indices, output_size=output_shape)
         scale2_3 = self.nn1(outputs)
         scale2_4 = self.nn2(scale2_3)
         return scale2_3, scale2_4
@@ -432,9 +408,7 @@ class Up3(nn.Module):
         self.inv_patch_embed = torch.nn.MaxUnpool2d(2, 2)
 
     def forward(self, inputs, indices, output_shape):
-        outputs = self.inv_patch_embed(
-            inputs, indices=indices, output_size=output_shape
-        )
+        outputs = self.inv_patch_embed(inputs, indices=indices, output_size=output_shape)
         scale3_4 = self.nn1(outputs)
         scale3_5 = self.nn2(scale3_4)
         scale3_6 = self.nn3(scale3_5)
@@ -451,9 +425,7 @@ class Up4(nn.Module):
         self.inv_patch_embed = torch.nn.MaxUnpool2d(2, 2)
 
     def forward(self, inputs, indices, output_shape):
-        outputs = self.inv_patch_embed(
-            inputs, indices=indices, output_size=output_shape
-        )
+        outputs = self.inv_patch_embed(inputs, indices=indices, output_size=output_shape)
         scale4_4 = self.nn1(outputs)
         scale4_5 = self.nn2(scale4_4)
         scale4_6 = self.nn3(scale4_5)
@@ -470,9 +442,7 @@ class Up5(nn.Module):
         self.inv_patch_embed = torch.nn.MaxUnpool2d(2, 2)
 
     def forward(self, inputs, indices, output_shape):
-        outputs = self.inv_patch_embed(
-            inputs, indices=indices, output_size=output_shape
-        )
+        outputs = self.inv_patch_embed(inputs, indices=indices, output_size=output_shape)
         scale5_4 = self.nn1(outputs)
         scale5_5 = self.nn2(scale5_4)
         scale5_6 = self.nn3(scale5_5)
@@ -524,15 +494,9 @@ class CrackFormerII(nn.Module):
         out, indices_5, unpool_shape5, scale5_1, scale5_2, scale5_3 = self.down5(out)
 
         # Decoder
-        scale5_4, scale5_5, up5 = self.up5(
-            out, indices=indices_5, output_shape=unpool_shape5
-        )
-        scale4_4, scale4_5, up4 = self.up4(
-            up5, indices=indices_4, output_shape=unpool_shape4
-        )
-        scale3_4, scale3_5, up3 = self.up3(
-            up4, indices=indices_3, output_shape=unpool_shape3
-        )
+        scale5_4, scale5_5, up5 = self.up5(out, indices=indices_5, output_shape=unpool_shape5)
+        scale4_4, scale4_5, up4 = self.up4(up5, indices=indices_4, output_shape=unpool_shape4)
+        scale3_4, scale3_5, up3 = self.up3(up4, indices=indices_3, output_shape=unpool_shape3)
         scale2_3, up2 = self.up2(up3, indices=indices_2, output_shape=unpool_shape2)
         scale1_3, up1 = self.up1(up2, indices=indices_1, output_shape=unpool_shape1)
 
