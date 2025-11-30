@@ -17,8 +17,18 @@ def main():
 
     # Build the path to the config file
     root = Path(__file__).parent
-    config_path = root.joinpath('configs', args.config)
-    args = parser.parse_args()
+    
+    # Normalize and validate config file exists
+    args.config = args.config.lower()
+    config_path = root.joinpath("configs", args.config)
+
+    if not config_path.exists():
+        available_configs = [f.name for f in root.joinpath("configs").glob("*.yaml")]
+        supported_configs = ", ".join(available_configs)
+        parser.error(
+            f"'{args.config}' is not a valid config file\n"
+            f"supported configs: {supported_configs}"
+        )
 
     with open(config_path, 'r') as config_file:
         cfg = yaml.safe_load(config_file)
