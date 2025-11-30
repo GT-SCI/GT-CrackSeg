@@ -23,7 +23,7 @@ def main():
     config_path = root.joinpath("configs", args.config)
 
     if not config_path.exists():
-        available_configs = [f.name for f in root.joinpath("configs").glob("*.yaml")]
+        available_configs = [f.name for f in root.joinpath("configs").glob("*.yml")]
         supported_configs = ", ".join(available_configs)
         parser.error(
             f"'{args.config}' is not a valid config file\n"
