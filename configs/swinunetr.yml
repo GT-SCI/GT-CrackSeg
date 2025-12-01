@@ -1,0 +1,50 @@
+seed: 42
+device: "cuda"
+
+datasets:
+  deepcrack:
+    cls_name: "CrackDataset"
+    name: "DeepCrack"
+    root: "data"
+    args: {}
+
+  cracktree:
+    cls_name: "CrackDataset"
+    name: "CrackTree"
+    root: "data"
+    args: {}
+
+models:
+  swinunetr:
+    name: "SwinUNETR"
+    args:
+      img_size: [256, 256]
+      in_channels: 3
+      out_channels: 1
+      feature_size: 48
+      use_checkpoint: false
+
+loss:
+  dice:
+    name: "DiceLoss"
+    args: {}
+  bce:
+    name: "SoftBCEWithLogitsLoss"
+    args: {}
+
+optimizer:
+  name: "AdamW"
+  args:
+    lr: 1.0e-4
+    weight_decay: 0.01
+
+scheduler:
+  name: "CosineAnnealingLR"
+  args:
+    T_max: 50
+    eta_min: 1.0e-6
+
+train:
+  epochs: 50
+  batch_size: 4
+  val_interval: 5
