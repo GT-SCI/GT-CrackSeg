@@ -30,6 +30,19 @@ Each model includes a standalone configuration file defining its architecture an
 | CrackFormerII | [crackformerii.yml](configs/crackformerii.yml)
 | SCSegamba | [scsegamba.yml](configs/scsegamba.yml)
 
+## Supported Datasets
+
+This framework is compatible with the following crack segemtnation benchmark datasets
+
+| Dataset | Description
+|---|---|
+| DeepCrack | Multi-scale and pavement and building cracks with varied widths
+| CrackTree | Thin pavement cracks with challenging shadows and occlusions
+|  Crack500 | Road surface cracks with varying illumination conditions
+|  TUT | Diverse crack patterns in different surface types
+
+
+
 ## Dataset Requirements
 
 Datasets should follow this directory structure and image-mask pairing:
