@@ -41,7 +41,17 @@ This framework is compatible with the following crack segemtnation benchmark dat
 |  Crack500 | Road surface cracks with varying illumination conditions
 |  TUT | Diverse crack patterns in different surface types
 
+## Benchmark Results
 
+| Model | Dice | Precision | Recall | IoU |
+|---|---|---|---|---|
+| ResUNet | 0.8369 | 0.8655 | 0.8381 | 0.7326 |
+| DeepLabV3 | 0.8001 | 0.8010 | 0.8264 | 0.6784 |
+| SegFormer | 0.7960 | 0.8820 | 0.7520 | 0.6780 |
+| CrackFormerII | 0.7961 | 0.7774 | 0.8603 | 0.6776 |
+| DPT | 0.81750 | 0.86422 | 0.80140 | .70374​ |
+| SCSegamba | 0.8346 | 0.8457 | 0.8452 | 0.7273 |
+- All models trained with default configurations. Results may vary slightly based on configuration and random seed.
 
 ## Dataset Requirements
 
