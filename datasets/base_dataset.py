@@ -15,12 +15,12 @@ ANNOTATION_EXTENSION_MAP = {
 
 
 class CrackDataset(Dataset):
-    def __init__(self, ds_cfg, split='Train', data_ratio=1.0):
+    def __init__(self, ds_cfg, split='Train', data_ratio=1.0, img_size=512):
         self.ds_cfg = ds_cfg
         dataset_name_raw = ds_cfg['name']
         dataset_path = os.path.join(ds_cfg['root'], dataset_name_raw)
         self.dataset_name = dataset_name_raw.lower()
-        self.img_size = self.ds_cfg.get('img_size', 512)
+        self.img_size = img_size
 
         # These datasets don't have a Val split; fall back to Test
         if self.dataset_name in {'khanhha', 'khanhha_plus'} and split == 'Val':
