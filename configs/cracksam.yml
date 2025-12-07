@@ -22,9 +22,9 @@ datasets:
 
   khanhha:
     cls_name: "CrackDataset"
-    name: "Khanhha"
+    name: "khanhha"
     root: "data"
-    args: { }
+    args: {}
 
 models:
   cracksam:
@@ -48,5 +48,5 @@ optimizer:
 
 train:
   epochs: 100
-  batch_size: 24
-  val_interval: 1
+  batch_size: 16
+  val_interval: 2
