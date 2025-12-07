@@ -1,3 +1,5 @@
+# Adapted from https://github.com/KG-TSI-Civil/CrackSAM
+
 import math
 
 import torch
@@ -202,7 +204,7 @@ class LoRA_Adapter_Sam(nn.Module):
             **d_bias,
             **prompt_encoder_tensors,
             **mask_decoder_tensors,
-        }  ##合并到一个字典
+        }
         torch.save(merged_dict, filename)
 
     def load_delta_parameters(self, filename: str) -> None:

@@ -1,3 +1,5 @@
+# Adapted from https://github.com/KG-TSI-Civil/CrackSAM
+
 import math
 
 import torch
