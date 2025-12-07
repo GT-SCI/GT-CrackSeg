@@ -64,7 +64,7 @@ def train_model(logger, cfg, train_dataloader, val_dataloader, model, criterion,
 
         logger.critical(f'Epoch {i}')
         logger.critical(f'Epoch loss: {epoch_loss}')
-        print(f'\n{"Epoch Loss:":<16}{epoch_loss:.4f}')
+        print()
 
         if (i + 1) % cfg['train']['val_interval'] == 0:
             cur_metrics = validation(model.eval(), val_dataloader)
@@ -98,7 +98,14 @@ def validation(model, dataloader, device='cuda', save_img=False, root_dir=None):
         if isinstance(logits, (list, tuple)):
             logits = logits[-1]
 
-        probs = torch.sigmoid(logits)
+        # If model outputs 2 channels: channel 0 = background, channel 1 = crack
+        if logits.shape[1] == 2:
+            # Convert to crack probability
+            softmax_probs = torch.softmax(logits, dim=1)  # [B, 2, H, W]
+            probs = softmax_probs[:, 1:2]
+        else:
+            # Single channel logits
+            probs = torch.sigmoid(logits)
 
         # Store per-image metrics for OIS computation
         img_metrics = {threshold: {'precision': 0.0, 'recall': 0.0, 'dice': 0.0} for threshold in thresholds}
