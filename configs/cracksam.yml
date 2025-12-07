@@ -5,7 +5,7 @@ datasets:
   deepcrack:
     cls_name: "CrackDataset"
     name: "DeepCrack"
-    root: "/home/ubuntu/NFS-Texas/data"
+    root: "data"
     args: {}
 
   cracktree:
@@ -17,13 +17,13 @@ datasets:
   tut:
     cls_name: "CrackDataset"
     name: "TUT"
-    root: "/home/ubuntu/NFS-Texas/data"
+    root: "data"
     args: {}
 
   khanhha:
     cls_name: "CrackDataset"
     name: "Khanhha"
-    root: "/home/ubuntu/NFS-Texas/data"
+    root: "data"
     args: { }
 
 models:
