@@ -1,0 +1,52 @@
+seed: 42
+device: "cuda"
+
+datasets:
+  deepcrack:
+    cls_name: "CrackDataset"
+    name: "DeepCrack"
+    root: "/home/ubuntu/NFS-Texas/data"
+    args: {}
+
+  cracktree:
+    cls_name: "CrackDataset"
+    name: "CrackTree"
+    root: "data"
+    args: {}
+
+  tut:
+    cls_name: "CrackDataset"
+    name: "TUT"
+    root: "/home/ubuntu/NFS-Texas/data"
+    args: {}
+
+  khanhha:
+    cls_name: "CrackDataset"
+    name: "Khanhha"
+    root: "/home/ubuntu/NFS-Texas/data"
+    args: { }
+
+models:
+  cracksam:
+    name: "CrackSAM"
+    args:
+      img_size: 448
+
+loss:
+  cracksam:
+    name: "CrackSAMLoss"
+    args:
+      num_classes: 1
+      dice_weight: 0.8
+
+optimizer:
+  name: "SGD"
+  args:
+    lr: 5.0e-3
+    momentum: 0.9
+    weight_decay: 1.0e-4
+
+train:
+  epochs: 100
+  batch_size: 24
+  val_interval: 1
