@@ -77,7 +77,7 @@ We support multi-GPU training via `torchrun` and PyTorch DistributedDataParallel
 
 ```sh
 # 4 GPUs on a single node
-torchrun --nproc_per_node=4 main.py -c resunet.yml --dataset deepcrack
+torchrun --nproc_per_node=4 main.py -c cracksam.yml --dataset khanhha
 ```
 
 ## Release History
