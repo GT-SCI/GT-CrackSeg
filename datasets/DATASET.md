@@ -17,11 +17,24 @@ data/{dataset_name}/
     |-- anno/
 ```
 
-- If you'd like to use a different structure, see the instructions in [Section 3](#3-alternative-directory-structure).
+- If you'd like to use a different structure, see the instructions in [Section 4](#4-alternative-directory-structure).
 
+## 2. Supported Datasets
+
+| Dataset   | Example Usage         |
+|-----------|-----------------------|
+| DeepCrack | `--dataset deepcrack` |
+| TUT       | `--dataset tut`       |
+| Khanhha   | `--dataset khanhha`   |
+| CrackTree | `--dataset cracktree` |
+
+Select a dataset using the `--dataset` flag:
+```sh
+python -m main -c resunet.yml --dataset deepcrack
+````
 ---
 
-## 2. Point the config to your dataset 
+## 3. If configuring a custom config, point it to the dataset 
 
 Set the dataset in the model configuration file:
 
@@ -41,7 +54,7 @@ For example: `data/CrackTree/Train/img/`
 
 ---
 
-## 3. Alternative Directory Structure
+## 4. Alternative Directory Structure
 If your subdirectories have different names, update [dataset loader](https://github.com/GT-SCI/CrackSeg/blob/master/datasets/base_dataset.py#L25) accordingly.
 
 For example, if your annotation masks are stored in a `mask` directory instead of `anno`:
