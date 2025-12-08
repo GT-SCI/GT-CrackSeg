@@ -6,15 +6,13 @@ datasets:
     cls_name: "CrackDataset"
     name: "DeepCrack"
     root: "data"
-    args:
-      {}
+    args: {}
 
   cracktree:
     cls_name: "CrackDataset"
     name: "CrackTree"
     root: "data"
-    args:
-      {}
+    args: {}
 
   tut:
     cls_name: "CrackDataset"
@@ -22,11 +20,16 @@ datasets:
     root: "data"
     args: {}
 
+  khanhha:
+    cls_name: "CrackDataset"
+    name: "khanhha"
+    root: "data"
+    args: {}
+
 models:
   crackformerii:
     name: "CrackFormerII"
-    args:
-      {}
+    args: {}
 
 loss:
   dice:

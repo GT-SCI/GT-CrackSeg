@@ -8,9 +8,22 @@ datasets:
     root: "data"
     args: {}
 
+#  CrackTree not yet supported with SCSegamba (see GitHub issue #35)
+#  cracktree:
+#    cls_name: "CrackDataset"
+#    name: "CrackTree"
+#    root: "data"
+#    args: {}
+
   tut:
     cls_name: "CrackDataset"
     name: "TUT"
+    root: "data"
+    args: {}
+
+  khanhha:
+    cls_name: "CrackDataset"
+    name: "khanhha"
     root: "data"
     args: {}
 
