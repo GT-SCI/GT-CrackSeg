@@ -82,7 +82,7 @@ torchrun --nproc_per_node=4 main.py -c resunet.yml --dataset deepcrack
 
 ## Release History
 * 0.1
-    * Work in progress
+    * Initial public release
 
 ## License
 See ``LICENSE`` for more information.
