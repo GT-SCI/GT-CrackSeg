@@ -1,7 +1,11 @@
 import argparse
+import os
 from pathlib import Path
 
+import torch
+import torch.distributed as dist
 import yaml
+from torch.nn.parallel import DistributedDataParallel as DDP
 
 from evaluate import test_model
 from train import train_model
@@ -58,7 +62,25 @@ def main():
     # Select dataset config
     cfg['dataset'] = cfg['datasets'][args.dataset]
 
+    # Initialize distributed training if launched with torchrun
+    if 'RANK' in os.environ:
+        dist.init_process_group(backend='nccl')
+        local_rank = int(os.environ['LOCAL_RANK'])
+        device = torch.device(f'cuda:{local_rank}')
+    else:
+        device = get_device(cfg['device'])
+
+    # Build objects
     train_dataloader, test_dataloader, val_dataloader, model, criterion, optimizer, scheduler = build_from_cfg(cfg)
+
+    # Wrap the model for multi GPU training
+    model.to(device)
+    if dist.is_initialized():
+        model = DDP(
+            model,
+            device_ids=[device.index],
+            find_unused_parameters=True,
+        )
 
     logger = init_logging_logger(cfg)
 
@@ -71,11 +93,11 @@ def main():
         criterion,
         optimizer,
         scheduler,
-        device=get_device(cfg['device']),
+        device=device,
     )
 
     print('Evaluation Results:')
-    test_model(logger, cfg, test_dataloader, model, get_device(cfg['device']))
+    test_model(logger, cfg, test_dataloader, model, device)
 
 
 if __name__ == '__main__':

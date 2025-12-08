@@ -8,6 +8,7 @@ import numpy as np
 import torch
 from mmengine.optim.scheduler.lr_scheduler import PolyLR
 from torch.utils.data import DataLoader
+from torch.utils.data.distributed import DistributedSampler
 
 import datasets
 import losses
@@ -28,7 +29,20 @@ def build_from_cfg(cfg):
     val_data = ds_cls(cfg['dataset'], 'Val', img_size=img_size)
     test_data = ds_cls(cfg['dataset'], 'Test', img_size=img_size)
 
-    train_dataloader = DataLoader(training_data, batch_size=cfg['train']['batch_size'], shuffle=True, drop_last=True)
+    # In multi-GPU mode, DistributedSampler splits data across GPUs
+    # In single-GPU mode, just shuffle normally
+    if torch.distributed.is_available() and torch.distributed.is_initialized():
+        train_sampler = DistributedSampler(training_data)
+    else:
+        train_sampler = None
+
+    train_dataloader = DataLoader(
+        training_data,
+        batch_size=cfg['train']['batch_size'],
+        shuffle=(train_sampler is None),
+        sampler=train_sampler,
+        drop_last=True,
+    )
     test_dataloader = DataLoader(test_data, batch_size=1, shuffle=False)
     val_dataloader = DataLoader(val_data, batch_size=1, shuffle=False)
 
