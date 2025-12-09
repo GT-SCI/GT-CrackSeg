@@ -1,7 +1,11 @@
 import argparse
+import os
 from pathlib import Path
 
+import torch
+import torch.distributed as dist
 import yaml
+from torch.nn.parallel import DistributedDataParallel as DDP
 
 from evaluate import test_model
 from train import train_model
@@ -17,18 +21,15 @@ def main():
 
     # Build the path to the config file
     root = Path(__file__).parent
-    
+
     # Normalize and validate config file exists
     args.config = args.config.lower()
-    config_path = root.joinpath("configs", args.config)
+    config_path = root.joinpath('configs', args.config)
 
     if not config_path.exists():
-        available_configs = [f.name for f in root.joinpath("configs").glob("*.yml")]
-        supported_configs = ", ".join(available_configs)
-        parser.error(
-            f"'{args.config}' is not a valid config file\n"
-            f"supported configs: {supported_configs}"
-        )
+        available_configs = [f.name for f in root.joinpath('configs').glob('*.yml')]
+        supported_configs = ', '.join(available_configs)
+        parser.error(f"'{args.config}' is not a valid config file\nsupported configs: {supported_configs}")
 
     with open(config_path, 'r') as config_file:
         cfg = yaml.safe_load(config_file)
@@ -41,16 +42,16 @@ def main():
     cfg['model'] = models_block[model_key]
 
     # Normalize and validate loss key
-    args.loss = args.loss.lower()
-    if 'loss' not in cfg or args.loss not in cfg['loss']:
-        supported_losses = ', '.join(cfg.get('loss', {}).keys())
-        parser.error(
-            f"'{args.loss}' is not a currently supported loss\n"
-            f'supported losses: {supported_losses or "(none found in YML)"}'
-        )
+    loss_block = cfg.get('loss', {})
+    keys = list(loss_block.keys())
+    requested = args.loss.lower()
 
-    # Select loss config
-    cfg['loss'] = cfg['loss'][args.loss]
+    if requested in keys:
+        cfg['loss'] = loss_block[requested]
+    elif len(keys) == 1:
+        cfg['loss'] = loss_block[keys[0]]
+    else:
+        parser.error(f"Invalid loss '{args.loss}'. Supported: {', '.join(keys)}")
 
     # Normalize and validate dataset key
     args.dataset = args.dataset.lower()
@@ -61,7 +62,25 @@ def main():
     # Select dataset config
     cfg['dataset'] = cfg['datasets'][args.dataset]
 
+    # Initialize distributed training if launched with torchrun
+    if 'RANK' in os.environ:
+        dist.init_process_group(backend='nccl')
+        local_rank = int(os.environ['LOCAL_RANK'])
+        device = torch.device(f'cuda:{local_rank}')
+    else:
+        device = get_device(cfg['device'])
+
+    # Build objects
     train_dataloader, test_dataloader, val_dataloader, model, criterion, optimizer, scheduler = build_from_cfg(cfg)
+
+    # Wrap the model for multi GPU training
+    model.to(device)
+    if dist.is_initialized():
+        model = DDP(
+            model,
+            device_ids=[device.index],
+            find_unused_parameters=True,
+        )
 
     logger = init_logging_logger(cfg)
 
@@ -74,11 +93,11 @@ def main():
         criterion,
         optimizer,
         scheduler,
-        device=get_device(cfg['device']),
+        device=device,
     )
 
     print('Evaluation Results:')
-    test_model(logger, cfg, test_dataloader, model, get_device(cfg['device']))
+    test_model(logger, cfg, test_dataloader, model, device)
 
 
 if __name__ == '__main__':

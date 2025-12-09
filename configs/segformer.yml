@@ -22,6 +22,12 @@ datasets:
     root: "data"
     args: {}
 
+  khanhha:
+    cls_name: "CrackDataset"
+    name: "khanhha"
+    root: "data"
+    args: {}
+
 models:
   segformer:
     name: "SegFormer"

@@ -6,6 +6,7 @@
 ## Features
 - Predefined models, losses, and training settings ready to run  
 - Supports popular architectures such as ResUNet, DeepLabV3, and SegFormer
+- Multi-GPU training support with PyTorch DistributedDataParallel  
 - Built-in training with validation, checkpointing, and performance metrics
 
 ## Installation
@@ -21,14 +22,15 @@ conda activate crackseg
 
 Each model includes a standalone configuration file defining its architecture and training settings.
 
-| Model | Config 
-|---|---|
-| ResUNet | [resunet.yml](configs/resunet.yml) 
-| DeepLabV3 | [deeplabv3.yml](configs/deeplabv3.yml) 
-| SegFormer | [segformer.yml](configs/segformer.yml) 
-| DPT | [dpt.yml](configs/dpt.yml)
+| Model         | Config 
+|---------------|---|
+| ResUNet       | [resunet.yml](configs/resunet.yml) 
+| DeepLabV3     | [deeplabv3.yml](configs/deeplabv3.yml) 
+| SegFormer     | [segformer.yml](configs/segformer.yml) 
+| DPT           | [dpt.yml](configs/dpt.yml)
 | CrackFormerII | [crackformerii.yml](configs/crackformerii.yml)
-| SCSegamba | [scsegamba.yml](configs/scsegamba.yml)
+| SCSegamba     | [scsegamba.yml](configs/scsegamba.yml)
+| CrackSAM      | [cracksam.yml](configs/cracksam.yml)
 
 ## Dataset Requirements
 
@@ -69,10 +71,18 @@ python -m main -c resunet.yml --dataset deepcrack
 python -m main -c deeplabv3.yml --dataset cracktree --loss dice
 ```
 
+### Multi GPU training
+
+We support multi-GPU training via `torchrun` and PyTorch DistributedDataParallel.
+
+```sh
+# 4 GPUs on a single node
+torchrun --nproc_per_node=4 main.py -c cracksam.yml --dataset khanhha
+```
 
 ## Release History
 * 0.1
-    * Work in progress
+    * Initial public release
 
 ## License
 See ``LICENSE`` for more information.
