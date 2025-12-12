@@ -3,7 +3,9 @@ import os
 import einops
 import numpy as np
 import torch
+import torch.distributed as dist
 from PIL import Image
+from torch.utils.data.distributed import DistributedSampler
 from tqdm import tqdm
 
 from utils.build import ensure_dir
@@ -20,16 +22,23 @@ from utils.metrics import (
 
 def train_model(logger, cfg, train_dataloader, val_dataloader, model, criterion, optimizer, scheduler, device):
     logger.critical(cfg)
-    model.to(device)
     best_dice = 0.0
+
+    # Only the main (rank 0) process logs and runs validation
+    is_main = (not dist.is_available()) or (not dist.is_initialized()) or dist.get_rank() == 0
 
     use_custom_lr = cfg.get('scheduler', {}).get('name') == 'CustomLR'
 
     for i in range(cfg['train']['epochs']):
+        # Makes GPUs get different data each epoch
+        if isinstance(getattr(train_dataloader, 'sampler', None), DistributedSampler):
+            train_dataloader.sampler.set_epoch(i)
+
         running_loss = 0.0
         training_step = 0
 
-        pbar = tqdm(train_dataloader, desc=f'Epoch {i}')
+        # Only show progress bar on the main GPU
+        pbar = tqdm(train_dataloader, desc=f'Epoch {i}') if is_main else train_dataloader
 
         if use_custom_lr:
             lr = update_lr(
@@ -55,19 +64,21 @@ def train_model(logger, cfg, train_dataloader, val_dataloader, model, criterion,
             loss.backward()
             optimizer.step()
             running_loss += loss.item()
-            pbar.set_description(f'Epoch {i} - Loss: {loss.item():.4f}')
+            if is_main:
+                pbar.set_description(f'Epoch {i} - Loss: {loss.item():.4f}')
 
         epoch_loss = running_loss / training_step
 
         if not use_custom_lr and scheduler is not None:
             scheduler.step()
 
-        logger.critical(f'Epoch {i}')
-        logger.critical(f'Epoch loss: {epoch_loss}')
-        print(f'\n{"Epoch Loss:":<16}{epoch_loss:.4f}')
+        if is_main:
+            logger.critical(f'Epoch {i}')
+            logger.critical(f'Epoch loss: {epoch_loss}')
+            print()
 
-        if (i + 1) % cfg['train']['val_interval'] == 0:
-            cur_metrics = validation(model.eval(), val_dataloader)
+        if is_main and (i + 1) % cfg['train']['val_interval'] == 0:
+            cur_metrics = validation(model, val_dataloader, device=device)
             logger.critical(cur_metrics)
             cur_dice = cur_metrics['Dice']
             if cur_dice > best_dice:
@@ -98,7 +109,14 @@ def validation(model, dataloader, device='cuda', save_img=False, root_dir=None):
         if isinstance(logits, (list, tuple)):
             logits = logits[-1]
 
-        probs = torch.sigmoid(logits)
+        # If model outputs 2 channels: channel 0 = background, channel 1 = crack
+        if logits.shape[1] == 2:
+            # Convert to crack probability
+            softmax_probs = torch.softmax(logits, dim=1)  # [B, 2, H, W]
+            probs = softmax_probs[:, 1:2]
+        else:
+            # Single channel logits
+            probs = torch.sigmoid(logits)
 
         # Store per-image metrics for OIS computation
         img_metrics = {threshold: {'precision': 0.0, 'recall': 0.0, 'dice': 0.0} for threshold in thresholds}

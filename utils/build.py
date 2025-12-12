@@ -8,6 +8,7 @@ import numpy as np
 import torch
 from mmengine.optim.scheduler.lr_scheduler import PolyLR
 from torch.utils.data import DataLoader
+from torch.utils.data.distributed import DistributedSampler
 
 import datasets
 import losses
@@ -15,29 +16,51 @@ import models
 
 
 def build_from_cfg(cfg):
-    # Dataset
-    ds_cls = getattr(datasets, cfg['dataset'].get('cls_name', 'CrackDataset'))
-    training_data = ds_cls(cfg['dataset'], 'Train')
-    val_data = ds_cls(cfg['dataset'], 'Val')
-    test_data = ds_cls(cfg['dataset'], 'Test')
-    train_dataloader = DataLoader(training_data, batch_size=cfg['train']['batch_size'], shuffle=True, drop_last=True)
-    test_dataloader = DataLoader(test_data, batch_size=1, shuffle=False)
-    val_dataloader = DataLoader(val_data, batch_size=1, shuffle=False)
     # Model
     model_cls = getattr(models, cfg['model']['name'])
     model = model_cls(**cfg['model'].get('args', {}))
+
+    # Get model image size (default 512)
+    img_size = cfg['model'].get('args', {}).get('img_size', 512)
+
+    # Dataset
+    ds_cls = getattr(datasets, cfg['dataset'].get('cls_name', 'CrackDataset'))
+    training_data = ds_cls(cfg['dataset'], 'Train', img_size=img_size)
+    val_data = ds_cls(cfg['dataset'], 'Val', img_size=img_size)
+    test_data = ds_cls(cfg['dataset'], 'Test', img_size=img_size)
+
+    # In multi-GPU mode, DistributedSampler splits data across GPUs
+    # In single-GPU mode, just shuffle normally
+    if torch.distributed.is_available() and torch.distributed.is_initialized():
+        train_sampler = DistributedSampler(training_data)
+    else:
+        train_sampler = None
+
+    train_dataloader = DataLoader(
+        training_data,
+        batch_size=cfg['train']['batch_size'],
+        shuffle=(train_sampler is None),
+        sampler=train_sampler,
+        drop_last=True,
+    )
+    test_dataloader = DataLoader(test_data, batch_size=1, shuffle=False)
+    val_dataloader = DataLoader(val_data, batch_size=1, shuffle=False)
+
     # Loss
     loss_cls = getattr(losses, cfg['loss']['name'])
     criterion = loss_cls(**cfg['loss'].get('args', {}))
+
     # Optimizer
     opt_mod = importlib.import_module('torch.optim')
     opt_cls = getattr(opt_mod, cfg['optimizer']['name'])
     optimizer = opt_cls(model.parameters(), **cfg['optimizer'].get('args', {}))
+
     # Scheduler
     scheduler = None
     if cfg.get('scheduler', {}).get('name'):
         scheduler_name = cfg['scheduler']['name']
         scheduler_args = cfg['scheduler'].get('args', {})
+
         # Use PolyLR from mmengine if specified, otherwise load standard torch scheduler
         if scheduler_name == 'PolyLR':
             scheduler = PolyLR(

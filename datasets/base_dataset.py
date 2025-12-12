@@ -6,21 +6,24 @@ from torch.utils.data import Dataset
 from torchvision import transforms
 
 ANNOTATION_EXTENSION_MAP = {
-    'Crack500': '.png',
-    'DeepCrack': '.png',
-    'CrackTree': '.bmp',
-    'TUT': '.png',
+    'crack500': '.png',
+    'deepcrack': '.png',
+    'cracktree': '.bmp',
+    'tut': '.png',
+    'khanhha': '.jpg',
 }
 
 
 class CrackDataset(Dataset):
-    def __init__(self, ds_cfg, split='Train', data_ratio=1.0):
+    def __init__(self, ds_cfg, split='Train', data_ratio=1.0, img_size=512):
         self.ds_cfg = ds_cfg
-        dataset_name = ds_cfg['name']
-        dataset_path = os.path.join(ds_cfg['root'], dataset_name)
+        dataset_name_raw = ds_cfg['name']
+        dataset_path = os.path.join(ds_cfg['root'], dataset_name_raw)
+        self.dataset_name = dataset_name_raw.lower()
+        self.img_size = img_size
 
-        # This dataset doesn't have a Val split; fall back to Test
-        if dataset_name in {'khanhha', 'khanhha_plus'} and split == 'Val':
+        # These datasets don't have a Val split; fall back to Test
+        if self.dataset_name in {'khanhha', 'khanhha_plus'} and split == 'Val':
             split = 'Test'
 
         self.img_folder = os.path.join(dataset_path, split, 'img')
@@ -31,7 +34,7 @@ class CrackDataset(Dataset):
             img_name for img_name in os.listdir(self.img_folder) if img_name.lower().endswith(('.jpg', '.jpeg', '.png'))
         )
 
-        anno_ext = ANNOTATION_EXTENSION_MAP.get(dataset_name)
+        anno_ext = ANNOTATION_EXTENSION_MAP.get(self.dataset_name)
 
         if anno_ext:
             # Annotation filenames based on the image names with the dataset’s mask extension
@@ -81,10 +84,10 @@ class CrackDataset(Dataset):
         img = Image.open(img_path).convert('RGB')
         anno = Image.open(anno_path).convert('L')
 
-        # Skip resizing for CrackTree since its thin cracks degrade with resizing
-        if self.ds_cfg['name'] != 'CrackTree':
-            img = img.resize((512, 512))
-            anno = anno.resize((512, 512))
+        # Skip resizing for CrackTree (thin cracks degrade with resizing)
+        if self.dataset_name != 'cracktree':
+            img = img.resize((self.img_size, self.img_size))
+            anno = anno.resize((self.img_size, self.img_size))
 
         if self.img_transform:
             img, anno = self.img_transform((img, anno))
