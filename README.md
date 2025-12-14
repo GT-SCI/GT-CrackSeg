@@ -4,6 +4,7 @@
 </div>
 
 ## Features
+
 - Predefined models, losses, and training settings ready to run  
 - Supports popular architectures such as ResUNet, DeepLabV3, and SegFormer
 - Multi-GPU training support with PyTorch DistributedDataParallel  
@@ -17,6 +18,41 @@ conda env create -f environment.yml
 # Activate the environment
 conda activate crackseg
 ```
+
+## Usage
+
+```sh
+All arguments are optional. 
+When no arguments are specified, the defaults are the DeepLabV3 model, the DeepCrack dataset, and the preset loss function.
+
+python -m main [-c MODEL_CONFIG] [--dataset DATASET] [--loss LOSS]
+```
+
+**Examples**
+```sh
+# Default run (uses the DeepLabV3 model on the DeepCrack dataset)
+python -m main
+
+# Train ResUNet on DeepCrack
+python -m main -c resunet.yml --dataset deepcrack
+
+# Train DeepLabV3 on CrackTree with Dice loss
+python -m main -c deeplabv3.yml --dataset cracktree --loss dice
+```
+![Terminal_GIF](https://github.com/user-attachments/assets/2832251c-ccfa-44f2-bf28-48af1a2e63dd)
+
+Demo showing example training session
+
+## Multi GPU training
+
+We support multi-GPU training via `torchrun` and PyTorch DistributedDataParallel.
+
+```sh
+# 4 GPUs on a single node
+torchrun --nproc_per_node=4 main.py -c cracksam.yml --dataset khanhha
+```
+
+
 
 ## Supported Models
 
@@ -68,26 +104,7 @@ data/{dataset_name}/
 ```
 - For more details, see the [Dataset Guide](datasets/DATASET.md).
 
-## Usage
 
-```sh
-All arguments are optional. 
-When no arguments are specified, the defaults are the DeepLabV3 model, the DeepCrack dataset, and the preset loss function.
-
-python -m main [-c MODEL_CONFIG] [--dataset DATASET] [--loss LOSS]
-```
-
-**Examples**
-```sh
-# Default run (uses the DeepLabV3 model on the DeepCrack dataset)
-python -m main
-
-# Train ResUNet on DeepCrack
-python -m main -c resunet.yml --dataset deepcrack
-
-# Train DeepLabV3 on CrackTree with Dice loss
-python -m main -c deeplabv3.yml --dataset cracktree --loss dice
-```
 ### Program Output
 
 When you run training, CrackSeg automatically creates an organized output directory:
@@ -100,7 +117,6 @@ logs/{model_name}_{dataset_name}/{timestamp}/
     ├── {image_name}_gt.jpg       # Ground truth mask
     └── {image_name}_pred.jpg     # Predicted mask (white=correct, red=false positive, blue=false negative)
 ```
-
 **Training Progress:**
 - Validation metrics printed at specified intervals
 - Automatic best model checkpointing based on Dice score
@@ -113,26 +129,14 @@ logs/{model_name}_{dataset_name}/{timestamp}/
 - **ODS (Optimal Dataset Scale)**: F1-score at the optimal threshold for the entire dataset
 - **OIS (Optimal Image Scale)**: Average of per-image optimal F1-scores
 
-## Benchmark Results
+### Model Output
 
-| Model | Dice | Precision | Recall | IoU |
-|---|---|---|---|---|
-| ResUNet | 0.8369 | 0.8655 | 0.8381 | 0.7326 |
-| DeepLabV3 | 0.8001 | 0.8010 | 0.8264 | 0.6784 |
-| SegFormer | 0.7960 | 0.8820 | 0.7520 | 0.6780 |
-| CrackFormerII | 0.7961 | 0.7774 | 0.8603 | 0.6776 |
-| DPT | 0.81750 | 0.86422 | 0.80140 | .70374​ |
-| SCSegamba | 0.8346 | 0.8457 | 0.8452 | 0.7273 |
-- All models trained with default configurations. Results may vary slightly based on configuration and random seed.
+<img width="828" height="407" alt="{2816FF2D-0207-4B2D-9D12-195B6FE12738}" src="https://github.com/user-attachments/assets/a853bfda-efb9-4780-85ce-16f8353c9277" />
 
-### Multi GPU training
+Model output showing multi-scale predictions: Original input, ground truth, and fused result with side outputs
 
-We support multi-GPU training via `torchrun` and PyTorch DistributedDataParallel.
 
-```sh
-# 4 GPUs on a single node
-torchrun --nproc_per_node=4 main.py -c cracksam.yml --dataset khanhha
-```
+
 
 ## Release History
 * 0.1
