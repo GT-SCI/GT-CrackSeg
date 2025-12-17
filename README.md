@@ -22,8 +22,8 @@ conda activate crackseg
 ## Usage
 
 ```sh
-All arguments are optional. 
-When no arguments are specified, the defaults are the DeepLabV3 model, the DeepCrack dataset, and the preset loss function.
+# All arguments are optional. 
+# When no arguments are specified, the defaults are the DeepLabV3 model, the DeepCrack dataset, and the preset loss function.
 
 python -m main [-c MODEL_CONFIG] [--dataset DATASET] [--loss LOSS]
 ```
