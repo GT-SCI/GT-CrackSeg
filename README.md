@@ -3,16 +3,12 @@
   <p>A Modular PyTorch Framework for Crack Segmentation Research</p>
 </div>
 
----
-
 ## Features
 
 - Predefined models, losses, and training settings ready to run  
 - Supports popular architectures such as ResUNet, DeepLabV3, and SegFormer
 - Multi-GPU training support with PyTorch DistributedDataParallel  
 - Built-in training with validation, checkpointing, and performance metrics
-
----
 
 ## Installation
 ```sh
@@ -22,8 +18,6 @@ conda env create -f environment.yml
 # Activate the environment
 conda activate crackseg
 ```
-
----
 
 ## Usage
 
@@ -47,8 +41,6 @@ python -m main -c deeplabv3.yml --dataset cracktree --loss dice
 ```
 ![](assets/example_usage.gif)
 
----
-
 ## Multi GPU training
 
 We support multi-GPU training via `torchrun` and PyTorch DistributedDataParallel
@@ -57,8 +49,6 @@ We support multi-GPU training via `torchrun` and PyTorch DistributedDataParallel
 # 4 GPUs on a single node
 torchrun --nproc_per_node=4 main.py -c cracksam.yml --dataset khanhha
 ```
-
----
 
 ## Supported Models
 
@@ -73,9 +63,6 @@ Each model includes a standalone configuration file defining its architecture an
 | CrackFormerII | [crackformerii.yml](configs/crackformerii.yml)
 | SCSegamba     | [scsegamba.yml](configs/scsegamba.yml)
 | CrackSAM      | [cracksam.yml](configs/cracksam.yml)
-
-
----
 
 ## Datasets
 
@@ -112,8 +99,6 @@ data/{dataset_name}/
 ```
 - For more details, see the [Dataset Guide](datasets/DATASET.md)
 
----
-
 ### Program Output
 
 When you run training, CrackSeg automatically creates an organized output directory:
@@ -146,8 +131,6 @@ Multiscale models generates side predictions and a final fused output from the o
 ## Release History
 * 0.1
     * Initial public release
-
----
 
 ## License
 See ``LICENSE`` for more information
