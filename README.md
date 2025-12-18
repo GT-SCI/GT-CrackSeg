@@ -3,12 +3,16 @@
   <p>A Modular PyTorch Framework for Crack Segmentation Research</p>
 </div>
 
+---
+
 ## Features
 
 - Predefined models, losses, and training settings ready to run  
 - Supports popular architectures such as ResUNet, DeepLabV3, and SegFormer
 - Multi-GPU training support with PyTorch DistributedDataParallel  
 - Built-in training with validation, checkpointing, and performance metrics
+
+---
 
 ## Installation
 ```sh
@@ -19,18 +23,20 @@ conda env create -f environment.yml
 conda activate crackseg
 ```
 
+---
+
 ## Usage
 
 ```sh
-# All arguments are optional. 
-# When no arguments are specified, the defaults are the DeepLabV3 model, the DeepCrack dataset, and the preset loss function.
+# All arguments are optional
+# The default model is DeepLabV3, the DeepCrack dataset, and the Dice loss function
 
 python -m main [-c MODEL_CONFIG] [--dataset DATASET] [--loss LOSS]
 ```
 
 **Examples**
 ```sh
-# Default run (uses the DeepLabV3 model on the DeepCrack dataset)
+# Run with the default arguments
 python -m main
 
 # Train ResUNet on DeepCrack
@@ -39,24 +45,24 @@ python -m main -c resunet.yml --dataset deepcrack
 # Train DeepLabV3 on CrackTree with Dice loss
 python -m main -c deeplabv3.yml --dataset cracktree --loss dice
 ```
-![Terminal_GIF](https://github.com/user-attachments/assets/2832251c-ccfa-44f2-bf28-48af1a2e63dd)
+![](assets/example_usage.gif)
 
-Demo showing example training session
+---
 
 ## Multi GPU training
 
-We support multi-GPU training via `torchrun` and PyTorch DistributedDataParallel.
+We support multi-GPU training via `torchrun` and PyTorch DistributedDataParallel
 
 ```sh
 # 4 GPUs on a single node
 torchrun --nproc_per_node=4 main.py -c cracksam.yml --dataset khanhha
 ```
 
-
+---
 
 ## Supported Models
 
-Each model includes a standalone configuration file defining its architecture and training settings.
+Each model includes a standalone configuration file defining its architecture and training settings
 
 | Model         | Config 
 |---------------|---|
@@ -68,6 +74,8 @@ Each model includes a standalone configuration file defining its architecture an
 | SCSegamba     | [scsegamba.yml](configs/scsegamba.yml)
 | CrackSAM      | [cracksam.yml](configs/cracksam.yml)
 
+
+---
 
 ## Datasets
 
@@ -102,8 +110,9 @@ data/{dataset_name}/
     ├── img/
     └── anno/
 ```
-- For more details, see the [Dataset Guide](datasets/DATASET.md).
+- For more details, see the [Dataset Guide](datasets/DATASET.md)
 
+---
 
 ### Program Output
 
@@ -129,21 +138,16 @@ logs/{model_name}_{dataset_name}/{timestamp}/
 - **ODS (Optimal Dataset Scale)**: F1-score at the optimal threshold for the entire dataset
 - **OIS (Optimal Image Scale)**: Average of per-image optimal F1-scores
 
-### Model Output
+### Example Multiscale Prediction
+Multiscale models generates side predictions and a final fused output from the original input, shown alongside the labeled test image used as the ground truth for comparison
 
-<img width="828" height="407" alt="{2816FF2D-0207-4B2D-9D12-195B6FE12738}" src="https://github.com/user-attachments/assets/a853bfda-efb9-4780-85ce-16f8353c9277" />
-
-Model output showing multi-scale predictions: Original input, ground truth, and fused result with side outputs
-
-
-
+<img width="828" height="407" alt="" src="assets/multiscale_output.png" />
 
 ## Release History
 * 0.1
     * Initial public release
 
+---
+
 ## License
-See ``LICENSE`` for more information.
-
-
-
+See ``LICENSE`` for more information
