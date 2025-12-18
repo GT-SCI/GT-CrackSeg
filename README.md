@@ -124,7 +124,7 @@ logs/{model_name}_{dataset_name}/{timestamp}/
 - **OIS (Optimal Image Scale)**: Average of per-image optimal F1-scores
 
 ### Example Multiscale Prediction
-Multiscale models generates side predictions and a final fused output from the original input, shown alongside the labeled test image used as the ground truth for comparison
+Multiscale models generate side predictions and a final fused output from the original input, shown here alongside the labeled test image used as the ground truth for comparison
 
 <img width="828" height="407" alt="" src="assets/multiscale_output.png" />
 
