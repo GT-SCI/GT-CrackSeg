@@ -1,7 +1,12 @@
 <div align="center">
-  <h1>CrackSeg</h1>
+  <h1>GT-CrackSeg</h1>
   <p>A Modular PyTorch Framework for Crack Segmentation Research</p>
 </div>
+
+## News
+- [2025-12-30] Check out our comprehensive review paper [Deep Learning for Crack Detection: A Review of Learning Paradigms, Generalizability, and Datasets](https://arxiv.org/abs/2508.10256)
+- [2025-12-30] Our curated cracking paper list [Awesome-Crack-Detection](https://github.com/nantonzhang/Awesome-Crack-Detection/tree/master)
+- [2025-12-30] 📢 We released the first version of GT-CrackSeg!
 
 ## Features
 
