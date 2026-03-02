@@ -75,7 +75,7 @@ Each model includes a standalone configuration file defining its architecture an
 This framework is compatible with the following crack segmentation benchmark datasets.  
 
 **Download:** [Google Drive (all datasets)](https://drive.google.com/drive/folders/113yIk8Yy0LluPJ9a79Rj7RVMxwk3EZwP?usp=sharing)
-- Please follow each dataset’s original license/terms.
+- Please follow each dataset's original license/terms.
 - After downloading, unzip into `data/` so paths match the structure below.  
 
 | Dataset   | Example Usage         |
