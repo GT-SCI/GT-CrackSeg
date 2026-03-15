@@ -46,7 +46,7 @@ python -m main -c deeplabv3.yml --dataset cracktree --loss dice
 ```
 ![](assets/example_usage.gif)
 
-## Multi GPU training
+## Multi-GPU training
 
 We support multi-GPU training via `torchrun` and PyTorch DistributedDataParallel
 
@@ -59,21 +59,24 @@ torchrun --nproc_per_node=4 main.py -c cracksam.yml --dataset khanhha
 
 Each model includes a standalone configuration file defining its architecture and training settings
 
-| Model         | Config 
-|---------------|---|
-| ResUNet       | [resunet.yml](configs/resunet.yml) 
-| DeepLabV3     | [deeplabv3.yml](configs/deeplabv3.yml) 
-| SegFormer     | [segformer.yml](configs/segformer.yml) 
-| DPT           | [dpt.yml](configs/dpt.yml)
-| CrackFormerII | [crackformerii.yml](configs/crackformerii.yml)
-| SCSegamba     | [scsegamba.yml](configs/scsegamba.yml)
-| CrackSAM      | [cracksam.yml](configs/cracksam.yml)
+| Model         | Config                                         |
+|---------------|------------------------------------------------|
+| ResUNet       | [resunet.yml](configs/resunet.yml)             |
+| DeepLabV3     | [deeplabv3.yml](configs/deeplabv3.yml)         |
+| SegFormer     | [segformer.yml](configs/segformer.yml)         |
+| DPT           | [dpt.yml](configs/dpt.yml)                     |
+| CrackFormerII | [crackformerii.yml](configs/crackformerii.yml) |
+| SCSegamba     | [scsegamba.yml](configs/scsegamba.yml)         |
+| CrackSAM      | [cracksam.yml](configs/cracksam.yml)           |
 
 ## Datasets
 
 ### Supported Datasets
+This framework is compatible with the following crack segmentation benchmark datasets.  
 
-This framework is compatible with the following crack segmentation benchmark datasets
+**Download:** [Google Drive (all datasets)](https://drive.google.com/drive/folders/113yIk8Yy0LluPJ9a79Rj7RVMxwk3EZwP?usp=sharing)
+- Please follow each dataset's original license/terms.
+- After downloading, unzip into `data/` so paths match the structure below.  
 
 | Dataset   | Example Usage         |
 |-----------|-----------------------|
